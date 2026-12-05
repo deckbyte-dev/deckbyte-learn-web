@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
+<div class="wrap checking" id="checking"><p>Loading</p></div>
+<div id="view" hidden>{# shown by course.js once we know the visitor is signed in #}
 <div class="wrap course-head">
   <a class="crumbs link" href="courses.html">&larr; All courses</a>
   <h1 id="title">Loading</h1>
@@ -23,6 +25,7 @@
     </div>
   </aside>
   <div class="info" id="info"></div>
+</div>
 </div>
 {% endblock %}
 {% block after %}<div class="buybar" id="buybar" hidden></div>{% endblock %}

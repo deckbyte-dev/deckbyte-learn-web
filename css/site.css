@@ -246,6 +246,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 @keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
 
 /* Course page */
+.checking { display: grid; place-items: center; min-height: 70vh; color: var(--muted); }
 .course-head { padding-block: 2rem 1.5rem; display: grid; gap: 0.75rem; }
 .course-head h1 { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
 .crumbs { font-size: 0.875rem; color: var(--muted); justify-self: start; }

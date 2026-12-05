@@ -196,6 +196,8 @@ function showMissing(text) {
 async function init() {
   user = await requireLogin();
   if (!user) return;
+  $("checking").hidden = true;
+  $("view").hidden = false;
 
   const slug = new URLSearchParams(location.search).get("slug");
   if (!slug) {
