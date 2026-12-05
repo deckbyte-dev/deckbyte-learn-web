@@ -1,0 +1,13 @@
+<section class="section rule">
+  <div class="wrap split">
+    <h2 data-reveal>{{ s.heading }}</h2>
+    <div data-reveal>
+      <div class="faq-list">
+        {% for item in s['items'] %}
+        <details class="faq" name="faq"><summary><h3>{{ item.q }}</h3></summary><div>{{ item.a|md }}</div></details>
+        {% endfor %}
+      </div>
+      {% if s.button %}<p class="actions"><a class="btn btn-quiet" href="{{ wa }}" target="_blank" rel="noopener">{{ s.button }}</a></p>{% endif %}
+    </div>
+  </div>
+</section>

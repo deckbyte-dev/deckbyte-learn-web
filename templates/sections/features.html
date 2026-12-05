@@ -1,0 +1,10 @@
+<section class="section rule">
+  <div class="wrap">
+    <h2 data-reveal>{{ s.heading }}</h2>
+    <ul class="cols">
+      {% for item in s['items'] %}
+      <li data-reveal style="--i:{{ loop.index0 }}"><h3>{{ item.title }}</h3><p>{{ item.text }}</p></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

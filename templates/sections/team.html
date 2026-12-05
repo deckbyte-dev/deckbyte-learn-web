@@ -1,0 +1,12 @@
+<section class="section rule">
+  <div class="wrap">
+    <h2 data-reveal>{{ s.heading }}</h2>
+    {% for key in s.people %}
+    {% set person = instructors[key] %}
+    <div class="person" data-reveal>
+      <img src="{{ person.photo }}" width="600" height="600" alt="{{ person.name }}" loading="lazy">
+      <div><h3>{{ person.name }}</h3><p class="role">{{ person.role }}</p><p class="muted">{{ person.bio }}</p></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>

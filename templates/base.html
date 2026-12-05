@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <meta name="theme-color" content="#fafbf9">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/static/images/brand/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:url" content="{{ site.url }}/{{ '' if name == 'index.html' else name }}">
+  <meta property="og:image" content="{{ site.url }}/static/images/og/default.png">
+  <link rel="preload" href="/static/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ root }}css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+  {% block head %}{% endblock %}
+  {% for script in ['config', 'data', 'api', 'ui', 'motion'] + scripts %}
+  <script src="{{ root }}js/{{ script }}.js" defer></script>
+  {% endfor %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="{{ '/' if root else 'index.html' }}" aria-label="{{ site.name }} home"><img src="{{ root }}static/images/brand/logo.svg" width="1493" height="239" alt=""><span>Learn</span></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <ul>
+          {% for item in site.nav %}
+          <li><a class="link" href="{{ root }}{{ item.href }}"{% if item.href == name %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+      <div class="header-end">
+        <span class="who" data-who hidden></span>
+        <a class="btn btn-small" data-signin href="{{ root }}login.html">{{ site.login_label }}</a>
+        <button class="btn btn-quiet btn-small" data-logout type="button" hidden>{{ site.logout_label }}</button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+{% block content %}{% endblock %}
+  </main>
+  {% block after %}{% endblock %}
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-lead">
+          <p class="footer-line">{{ site.footer_line }}</p>
+          <a class="link" href="mailto:{{ site.email }}">{{ site.email }}</a>
+          <a class="link" href="tel:{{ site.phone_e164 }}">{{ site.phone_display }}</a>
+        </div>
+        <div class="footer-cols">
+          {% for column in site.footer_columns %}
+          <nav aria-label="{{ column.heading }}">
+            <h2>{{ column.heading }}</h2>
+            <ul>{% for link in column.links %}<li><a class="link" href="{{ link.href if link.href.startswith('http') else root + link.href }}">{{ link.label }}</a></li>{% endfor %}</ul>
+          </nav>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="footer-meta">
+        <ul class="social">
+          {% for key, href in site.social.items() if href %}
+          <li><a class="link" href="{{ href }}" target="_blank" rel="noopener">{{ {'youtube': 'YouTube'}.get(key, key|title) }}</a></li>
+          {% endfor %}
+          <li><a class="link" href="{{ wa }}" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+        <p class="clock" hidden>{{ site.clock_place }} <time data-clock></time> IST</p>
+        <a class="link" href="#main">Back to top</a>
+      </div>
+      <p class="copyright">Copyright {{ site.copyright_year }} {{ site.legal_name }}. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

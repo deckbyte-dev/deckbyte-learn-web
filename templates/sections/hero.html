@@ -1,0 +1,22 @@
+<div class="hero-area">
+  <div class="hero-dots" aria-hidden="true"></div>
+  <div class="shapes" aria-hidden="true">
+    <canvas></canvas>
+    {% for tone in ["green", "mint", "white", "green", "mint", "white"] %}
+    <div class="shape shape-{{ loop.index }}" data-tone="{{ tone }}"></div>
+    {% endfor %}
+  </div>
+  <section class="wrap hero">
+    <div>
+      {% if s.eyebrow %}<p class="label">{{ s.eyebrow }}</p>{% endif %}
+      <h1>{{ s.heading|words }}</h1>
+    </div>
+    <div class="hero-foot">
+      <div class="lead">{{ s.html|safe }}</div>
+      <div class="actions">
+        {% if s.primary_cta %}<a class="btn" href="{{ s.primary_cta.href }}">{{ s.primary_cta.label }}</a>{% endif %}
+        {% if s.secondary_cta %}<a class="btn btn-quiet" href="{{ s.secondary_cta.href }}">{{ s.secondary_cta.label }}</a>{% endif %}
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,12 @@
+<section class="rule">
+  <div class="wrap section closing" data-reveal>
+    <h2 class="closing-title">{{ s.heading|words }}</h2>
+    <div class="lead">{{ s.html|safe }}</div>
+    {% if s.primary_cta %}
+    <a class="round" href="{{ s.primary_cta.href }}">
+      <span>{{ s.primary_cta.label }}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg>
+    </a>
+    {% endif %}
+  </div>
+</section>

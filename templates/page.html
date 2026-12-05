@@ -1,0 +1,7 @@
+{# Home and about: a stack of sections from the markdown folder #}
+{% extends "base.html" %}
+{% block content %}
+{% for s in sections %}
+  {% include "sections/" ~ s.type ~ ".html" %}
+{% endfor %}
+{% endblock %}

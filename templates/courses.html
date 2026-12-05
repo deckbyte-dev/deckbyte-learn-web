@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>{{ page.heading|words }}</h1>
+  <div class="lead">{{ html|safe }}</div>
+</section>
+<div class="wrap">
+  <ul class="catalog" id="courses" aria-live="polite" aria-busy="true"><li class="skeleton"></li></ul>
+  <p class="notice" id="status" role="status" hidden></p>
+</div>
+{% endblock %}

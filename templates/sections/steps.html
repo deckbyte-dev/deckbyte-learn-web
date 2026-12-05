@@ -1,0 +1,10 @@
+<section class="section rule"{% if s.id %} id="{{ s.id }}"{% endif %}>
+  <div class="wrap split">
+    <h2 data-reveal>{{ s.heading }}</h2>
+    <ol class="rows">
+      {% for step in s['items'] %}
+      <li data-reveal style="--i:{{ loop.index0 }}"><span class="no">{{ '%02d'|format(loop.index) }}</span><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap course-head">
+  <a class="crumbs link" href="courses.html">&larr; All courses</a>
+  <h1 id="title">Loading</h1>
+  <p class="lead" id="description"></p>
+  <ul class="chips" id="chips"></ul>
+</div>
+<div class="wrap" id="missing" hidden><div class="notice"><p id="missing-text"></p></div></div>
+<div class="wrap learn" id="learn">
+  <div class="stage" id="stage">
+    <div class="player" id="player"><div class="player-state"><p>Loading</p></div></div>
+    <div class="now">
+      <h2><small id="now-count"></small><span id="now-title">Loading</span></h2>
+      <div class="now-nav"><button class="btn btn-quiet btn-small" type="button" id="prev" disabled>Previous</button><button class="btn btn-quiet btn-small" type="button" id="next" disabled>Next</button></div>
+    </div>
+  </div>
+  <aside class="side">
+    <div id="access"></div>
+    <div class="lessons-box">
+      <div class="lessons-head"><h2>Lessons</h2><span id="lesson-count"></span></div>
+      <ol class="lessons" id="lessons"></ol>
+    </div>
+  </aside>
+  <div class="info" id="info"></div>
+</div>
+{% endblock %}
+{% block after %}<div class="buybar" id="buybar" hidden></div>{% endblock %}

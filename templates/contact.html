@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap page-head">
+  <p class="label">{{ page.label }}</p>
+  <h1>{{ page.heading|words }}</h1>
+  <p class="lead">{{ page.intro }}</p>
+</section>
+<section class="wrap cta-wrap">
+  <ul class="big-links">
+    <li data-reveal><a href="{{ wa }}" target="_blank" rel="noopener">WhatsApp</a></li>
+    <li data-reveal style="--i:1"><a href="tel:{{ site.phone_e164 }}">{{ site.phone_display }}</a></li>
+    <li data-reveal style="--i:2"><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+  </ul>
+  <div class="lead">{{ html|safe }}</div>
+</section>
+{% endblock %}

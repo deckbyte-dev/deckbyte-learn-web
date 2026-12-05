@@ -1,0 +1,30 @@
+{% if featured|length == 1 %}
+{% set course = featured[0] %}
+<section class="section rule">
+  <div class="wrap featured">
+    <a class="thumb" href="course.html?slug={{ course.course_slug }}" tabindex="-1" aria-hidden="true" data-reveal><img src="{{ course.thumbnail }}" width="1280" height="720" alt=""></a>
+    <div class="featured-body" data-reveal style="--i:1">
+      {% if s.eyebrow %}<p class="label">{{ s.eyebrow }}</p>{% endif %}
+      <h2>{{ course.title }}</h2>
+      <div class="lead">{{ course.html|safe }}</div>
+      <a class="btn" href="course.html?slug={{ course.course_slug }}">{{ s.button }}</a>
+    </div>
+  </div>
+</section>
+{% elif featured %}
+<section class="section rule">
+  <div class="wrap">
+    <h2 data-reveal>{{ s.heading }}</h2>
+    <ul class="featured-grid">
+      {% for course in featured %}
+      <li data-reveal style="--i:{{ loop.index0 % 3 }}">
+        <a class="thumb" href="course.html?slug={{ course.course_slug }}" tabindex="-1" aria-hidden="true"><img src="{{ course.thumbnail }}" width="1280" height="720" alt="" loading="lazy"></a>
+        <h3>{{ course.title }}</h3>
+        <div class="muted">{{ course.html|safe }}</div>
+        <a class="btn btn-quiet btn-small" href="course.html?slug={{ course.course_slug }}" aria-label="{{ s.button }}: {{ course.title }}">{{ s.button }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}

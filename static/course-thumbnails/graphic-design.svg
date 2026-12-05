@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Shapes and a pen tool curve">
+<rect width="800" height="450" fill="#eaf4ed"/>
+<g stroke="#15803d" stroke-opacity=".08"><path d="M80 0V450M160 0V450M240 0V450M320 0V450M400 0V450M480 0V450M560 0V450M640 0V450M720 0V450M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800"/></g>
+<path fill="#16A34A" d="M480 75H720V300L645 375H480Z"/>
+<rect x="400" y="150" width="160" height="150" fill="#bbe5c8"/>
+<circle cx="640" cy="150" r="52" fill="#ffffff"/>
+<path d="M80 330C160 90 300 90 380 260S560 400 640 270" fill="none" stroke="#101411" stroke-width="4"/>
+<path d="M80 330L160 90M380 260L300 90M380 260L460 430" stroke="#15803d" stroke-width="2" fill="none"/>
+<g fill="#ffffff" stroke="#101411" stroke-width="3"><rect x="70" y="320" width="20" height="20"/><rect x="370" y="250" width="20" height="20"/><rect x="630" y="260" width="20" height="20"/></g>
+<g fill="#15803d"><circle cx="160" cy="90" r="8"/><circle cx="300" cy="90" r="8"/><circle cx="460" cy="430" r="8"/></g>
+<rect x="80" y="60" width="44" height="44" fill="#16A34A"/>
+</svg>

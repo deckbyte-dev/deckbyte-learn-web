@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap page-head">
+  <h1>{{ page.title }}</h1>
+  <p class="muted">Updated {{ updated }}</p>
+</section>
+<div class="wrap"><div class="prose">
+{{ html|safe }}
+</div></div>
+{% endblock %}

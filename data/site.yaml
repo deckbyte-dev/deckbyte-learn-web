@@ -1,0 +1,38 @@
+# Used by every page. Change contact details here only.
+url: https://learn.deckbyte.in
+name: Deckbyte Learn
+legal_name: Deckbyte Technologies
+copyright_year: 2026
+email: info@deckbyte.in
+phone_display: "+91 95628 66814"
+phone_e164: "+919562866814"
+whatsapp_number: "919562866814"   # digits only, used for every WhatsApp link
+clock_place: Kodungallur
+
+nav:
+  - { label: Courses, href: courses.html }
+  - { label: About, href: about.html }
+  - { label: Contact, href: contact.html }
+login_label: Sign in
+logout_label: Logout
+
+footer_line: Online courses from Deckbyte, Kodungallur, Kerala.
+footer_columns:
+  - heading: Learn
+    links:
+      - { label: Courses, href: courses.html }
+      - { label: About, href: about.html }
+      - { label: Contact, href: contact.html }
+  - heading: Deckbyte
+    links:
+      - { label: deckbyte.in, href: "https://deckbyte.in" }
+      - { label: Services, href: "https://deckbyte.in/services/" }
+      - { label: Blog, href: "https://deckbyte.in/blog/" }
+  - heading: Legal
+    links:
+      - { label: Privacy policy, href: privacy.html }
+      - { label: Terms of use, href: terms.html }
+
+social:   # leave a value empty to hide it
+  instagram: "https://www.instagram.com/deckbyte.in"
+  x: "https://x.com/deckbyte"

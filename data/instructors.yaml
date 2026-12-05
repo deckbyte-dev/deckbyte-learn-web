@@ -1,0 +1,6 @@
+# A course picks one with `instructor: <key>`.
+noufal:
+  name: Mohammed Noufal
+  role: Graphic design instructor
+  bio: Noufal has six years of professional graphic design experience. He also builds software and is Director of Product and Technology at Deckbyte.
+  photo: static/images/team/noufal.webp

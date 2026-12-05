@@ -1,9 +1,89 @@
 # deckbyte-learn-web
 
-Plain HTML + JS frontend for learn.deckbyte.in. No build step.
+Frontend for learn.deckbyte.in. Text lives in Markdown, a small Python script
+builds plain HTML, CSS and JS into `dist/`.
 
-Edit `js/config.js` (API_URL, GOOGLE_CLIENT_ID), then run:
+## Run it
 
-    python3 -m http.server 3000
+Edit `js/config.js` (API_URL, GOOGLE_CLIENT_ID) if needed, then:
 
-Open http://localhost:3000
+    ./dev.sh
+
+Open http://localhost:3000. There is no watch mode: after a change, run
+`uv run build/build.py` in another terminal and refresh the browser.
+
+## Add a course
+
+1. In the admin panel create the course (with its thumbnail) and its lessons.
+   Lessons play in the order of their `position`.
+2. Nothing else is needed. It appears on the courses page by itself.
+
+For "What you will learn" and similar lists on the course page, add
+`content/courses/<slug>.md` (copy `graphic-design.md`) and build again. The
+file name must be the course slug.
+
+| Front matter | Used for |
+|---|---|
+| `title` | Name of the file's course, for you (the shown title comes from the admin) |
+| `summary` | Description, when the admin one is empty |
+| `learn`, `who`, `need` | Lists on the course page |
+| `instructor` | A key from `data/instructors.yaml` |
+| `language`, `duration` | Labels on the course page, hidden when empty |
+
+## Featured courses on the home page
+
+Add a Markdown file to `content/home/featured-courses/` and build. It shows up
+on its own, newest first. One course is shown large, two or more as a grid.
+
+```markdown
+---
+title: Course name
+date: "2026-12-05"
+thumbnail: my-course.webp
+---
+Short description.
+```
+
+Name the file after the course slug in the admin panel (`my-course.md`), or set
+`slug:` in the front matter.
+
+`thumbnail` is either a file in `static/course-thumbnails/` or a full
+`https://` link (for example the R2 link of the admin upload).
+
+`show: false` hides one. The home page does not read the admin panel, so change
+these by hand.
+
+## Where things are
+
+| Folder | What |
+|---|---|
+| `content/home/sections/`, `content/about/sections/` | One file per section, ordered by name |
+| `content/home/featured-courses/` | One file per featured course |
+| `static/course-thumbnails/` | Cover images for featured courses |
+| `content/pages/` | Courses, contact, login and 404 text |
+| `content/legal/` | One page per file. `published: false` skips it |
+| `content/courses/` | One file per course |
+| `data/site.yaml` | Contact details, WhatsApp number, menu, footer, social links |
+| `data/instructors.yaml` | People |
+| `templates/` | Jinja2. Header and footer are in `base.html` |
+| `build/build.py` | The build. It stops with a message when something is missing |
+| `css/`, `js/`, `static/` | Copied into `dist/` as they are |
+
+`css/site.css` is the whole design: light only, the logo green, thin rules.
+`js/motion.js` has the reveal on scroll and the custom cursor.
+`js/data.js` is written by the build.
+
+Messages shown by the scripts (locked lesson, loading errors) are still in `js/`.
+
+## Pages
+
+| Page | Login needed |
+|---|---|
+| index, courses, about, contact, privacy, terms, 404 | No |
+| login | No, this is where you sign in |
+| course | Yes, then back to the same course |
+
+## Deploy
+
+Build command `python3 build/build.py`, output directory `dist`
+(on Cloudflare Pages, `pip install .` runs first and reads `pyproject.toml`).

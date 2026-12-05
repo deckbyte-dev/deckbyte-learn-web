@@ -1,0 +1,6 @@
+---
+seo_title: "Courses | Deckbyte Learn"
+seo_description: "All online courses from Deckbyte. Open a course to see its lessons and watch the free preview."
+heading: Courses
+---
+Open a course to see its lessons. Lessons marked Free can be watched before you pay.
