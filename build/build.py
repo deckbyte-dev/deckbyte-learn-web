@@ -3,6 +3,7 @@
     uv run build/build.py
 """
 
+import hashlib
 import json
 import re
 import shutil
@@ -186,6 +187,14 @@ def build() -> int:
     for name in ("favicon.ico", "apple-touch-icon.png", "site.webmanifest"):
         shutil.copy(ROOT / "static/images/brand" / name, DIST / name)
     (DIST / "js/data.js").write_text(course_data(courses, instructors, site), encoding="utf-8")
+
+    # Browsers keep css and js for hours but always recheck the pages. The version
+    # in the address stops a new page from running with an old file.
+    env.globals["versions"] = {
+        path.relative_to(DIST).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()[:8]
+        for folder in ("css", "js")
+        for path in sorted((DIST / folder).glob("*"))
+    }
 
     count = 0
 
