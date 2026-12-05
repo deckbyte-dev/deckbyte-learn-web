@@ -70,7 +70,7 @@ these by hand.
 | `css/`, `js/`, `static/` | Copied into `dist/` as they are |
 
 `css/site.css` is the whole design: light only, the logo green, thin rules.
-`js/motion.js` has the reveal on scroll and the custom cursor.
+`js/motion.js` has the reveal on scroll, FAQ and hover effects.
 `js/data.js` is written by the build.
 
 Messages shown by the scripts (locked lesson, loading errors) are still in `js/`.

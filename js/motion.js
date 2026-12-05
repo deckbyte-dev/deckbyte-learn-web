@@ -1,4 +1,4 @@
-// Reveal on scroll, FAQ, hero dots and the custom cursor. Decoration only.
+// Reveal on scroll, FAQ, hero dots and the round button. Decoration only.
 (function () {
   const root = document.documentElement;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -89,28 +89,4 @@
       button.style.removeProperty("--dy");
     });
   });
-
-  const dot = document.createElement("div");
-  dot.className = "cursor-dot";
-  dot.setAttribute("aria-hidden", "true");
-  document.body.append(dot);
-
-  const show = (on) => {
-    root.classList.toggle("cursor-on", on);
-    root.classList.toggle("has-cursor", on);
-  };
-
-  addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse") return;
-    dot.style.translate = `${e.clientX}px ${e.clientY}px`;
-    show(true);
-  }, { passive: true });
-
-  document.addEventListener("pointerover", (e) => {
-    // Inside a video or the Google button we get no events: hand back the real cursor.
-    if (e.target.closest("iframe, #google-btn")) return show(false);
-    // The dot grows over anything that can be clicked.
-    root.classList.toggle("cursor-link", !!e.target.closest("a, button:not(:disabled), summary"));
-  });
-  root.addEventListener("mouseleave", () => show(false));
 })();

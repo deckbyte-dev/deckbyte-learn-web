@@ -9,7 +9,10 @@
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const TONES = { green: [0.09, 0.62, 0.3], mint: [0.7, 0.9, 0.77], white: [0.95, 0.97, 0.95] };
 
-  const gl = canvas.getContext("webgl", { antialias: false });
+  const gl = canvas.getContext("webgl", {
+    antialias: false,
+    failIfMajorPerformanceCaveat: true, // no GPU: keep the flat stand-in
+  });
   if (!gl) return;
 
   const VERT = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";

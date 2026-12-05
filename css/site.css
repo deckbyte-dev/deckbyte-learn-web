@@ -362,12 +362,6 @@ section[id] { scroll-margin-top: 4.5rem; }
 @keyframes fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
 
-/* Custom cursor: one green dot that grows over anything clickable */
-.has-cursor, .has-cursor * { cursor: none !important; }
-.cursor-dot { position: fixed; left: 0; top: 0; z-index: 300; pointer-events: none; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--green-dark); opacity: 0; translate: -100px -100px; transition: width 0.25s var(--ease), height 0.25s var(--ease), margin 0.25s var(--ease); }
-.cursor-on .cursor-dot { opacity: 1; }
-.cursor-link .cursor-dot { width: 18px; height: 18px; margin: -9px; }
-
 /* Things that appear after the page: menu, course cards, lessons, player */
 @media (prefers-reduced-motion: no-preference) {
   .js .header.open .nav { animation: appear 0.3s var(--ease) both; }
