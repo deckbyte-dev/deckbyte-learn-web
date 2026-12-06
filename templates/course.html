@@ -1,31 +1,33 @@
-{% extends "base.html" %}
+{% extends "app.html" %}
+{% block bartitle %}Course{% endblock %}
 {% block content %}
-<div class="wrap checking" id="checking"><p>Loading</p></div>
-<div id="view" hidden>{# shown by course.js once we know the visitor is signed in #}
-<div class="wrap course-head">
-  <a class="crumbs link" href="courses.html">&larr; All courses</a>
-  <h1 id="title">Loading</h1>
-  <p class="lead" id="description"></p>
-  <ul class="chips" id="chips"></ul>
+<div class="learn skel" id="checking" aria-busy="true" aria-label="Loading the course">
+  <div class="skeleton sk-player"></div>
+  <div class="skeleton sk-side"></div>
 </div>
-<div class="wrap" id="missing" hidden><div class="notice"><p id="missing-text"></p></div></div>
-<div class="wrap learn" id="learn">
-  <div class="stage" id="stage">
-    <div class="player" id="player"><div class="player-state"><p>Loading</p></div></div>
-    <div class="now">
-      <h2><small id="now-count"></small><span id="now-title">Loading</span></h2>
-      <div class="now-nav"><button class="btn btn-quiet btn-small" type="button" id="prev" disabled>Previous</button><button class="btn btn-quiet btn-small" type="button" id="next" disabled>Next</button></div>
+<div class="wrap" id="missing" hidden><div class="notice"><p id="missing-text"></p><p class="actions"><a class="btn" href="/courses.html">All courses</a></p></div></div>
+<div class="learn" id="learn" hidden>
+  <div class="player" id="player"><div class="player-state"><p>Loading</p></div></div>
+  <div class="now">
+    <div class="now-text" aria-live="polite">
+      <small id="now-count"></small>
+      <h2 id="now-title">Loading</h2>
+    </div>
+    <div class="now-nav">
+      <button class="btn btn-quiet btn-small" type="button" id="complete" aria-pressed="false" hidden>Mark complete</button>
+      <button class="btn btn-quiet btn-small" type="button" id="prev" disabled>Previous</button>
+      <button class="btn btn-quiet btn-small" type="button" id="next" disabled>Next</button>
     </div>
   </div>
-  <aside class="side">
+  <aside class="side" aria-label="Course">
     <div id="access"></div>
     <div class="lessons-box">
       <div class="lessons-head"><h2>Lessons</h2><span id="lesson-count"></span></div>
+      <div class="bar" id="bar" role="progressbar" aria-label="Lessons completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="bar-fill"></span></div>
       <ol class="lessons" id="lessons"></ol>
     </div>
   </aside>
   <div class="info" id="info"></div>
-</div>
 </div>
 {% endblock %}
 {% block after %}<div class="buybar" id="buybar" hidden></div>{% endblock %}

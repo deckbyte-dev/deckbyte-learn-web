@@ -2,10 +2,16 @@
   "name": "Deckbyte Learn",
   "short_name": "Learn",
   "description": "Courses by Deckbyte",
-  "start_url": "/",
-  "display": "browser",
-  "theme_color": "#000000",
-  "background_color": "#000000",
+  "id": "/",
+  "start_url": "/courses.html",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "en-IN",
+  "categories": [
+    "education"
+  ],
+  "theme_color": "#fafbf9",
+  "background_color": "#fafbf9",
   "icons": [
     {
       "src": "/static/images/brand/icon-192.png",

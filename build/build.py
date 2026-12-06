@@ -158,6 +158,49 @@ def sections_of(folder: Path, instructors: dict) -> list[dict]:
     return sections
 
 
+def write_server_files(site: dict, paths: list[str]) -> None:
+    """robots.txt, sitemap.xml and the two Cloudflare Pages files."""
+    url = site["url"]
+    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {url}/sitemap.xml\n", encoding="utf-8")
+    urls = "".join(f"  <url><loc>{url}/{path}</loc></url>\n" for path in sorted(paths))
+    (DIST / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n',
+        encoding="utf-8",
+    )
+    # One course page serves every course: /course/<slug> is rewritten to it.
+    (DIST / "_redirects").write_text("/course/* /course.html 200\n", encoding="utf-8")
+
+    api, google = site["api_url"], "https://accounts.google.com/gsi"
+    csp = "; ".join([
+        "default-src 'self'",
+        f"script-src 'self' {google}/client",
+        f"style-src 'self' 'unsafe-inline' {google}/style",
+        "img-src 'self' data: https:",
+        "font-src 'self'",
+        f"connect-src 'self' {api} {google}/",
+        f"frame-src https: {google}/",  # lesson videos come from the video host, so any https page
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        "frame-ancestors 'none'",
+    ])
+    (DIST / "_headers").write_text(
+        "/*\n"
+        "  X-Content-Type-Options: nosniff\n"
+        "  X-Frame-Options: DENY\n"
+        "  Referrer-Policy: strict-origin-when-cross-origin\n"
+        "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
+        f"  Content-Security-Policy: {csp}\n"
+        "\n"
+        # css and js are always asked for with ?v=<hash>, so a change gets a new address
+        "/css/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/js/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/static/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n",
+        encoding="utf-8",
+    )
+
+
 def build() -> int:
     site = yaml.safe_load((ROOT / "data/site.yaml").read_text(encoding="utf-8"))
     instructors = yaml.safe_load((ROOT / "data/instructors.yaml").read_text(encoding="utf-8"))
@@ -198,8 +241,13 @@ def build() -> int:
 
     count = 0
 
-    def write(name, template, page, *, title=None, scripts=(), **extra):
+    indexed = []  # pages for sitemap.xml
+
+    def write(name, template, page, *, title=None, scripts=(), root=None, **extra):
         nonlocal count
+        path = "" if name == "index.html" else name
+        if not extra.get("noindex"):
+            indexed.append(path)
         html = env.get_template(template).render(
             name=name,
             page=page,
@@ -207,23 +255,39 @@ def build() -> int:
             title=title or page["seo_title"],
             description=page.get("seo_description", ""),
             scripts=list(scripts),
-            root="/" if name == "404.html" else "",
+            # 404 and course pages are served from other paths, so they use absolute links
+            root=root if root is not None else ("/" if name == "404.html" else ""),
+            page_url=f"{site['url']}/{path}",
             **extra,
         )
         (DIST / name).write_text(html, encoding="utf-8")
         count += 1
 
     seo = ["seo_title", "seo_description"]
+    organization = {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": site["legal_name"],
+        "url": site["url"],
+        "logo": f"{site['url']}/static/images/brand/icon-512.png",
+        "email": site["email"],
+        "telephone": site["phone_e164"],
+        "sameAs": [href for href in site.get("social", {}).values() if href],
+    }
     for name, folder in (("index.html", "home"), ("about.html", "about")):
         write(name, "page.html", load(CONTENT / folder / "index.md", seo),
               scripts=["shapes"] if folder == "home" else [],
-              sections=sections_of(CONTENT / folder, instructors))
+              sections=sections_of(CONTENT / folder, instructors),
+              jsonld=organization if folder == "home" else None)
 
     pages = CONTENT / "pages"
     write("courses.html", "courses.html", load(pages / "courses.md", seo + ["heading"]),
           scripts=["catalog", "courses"])
+    # Served at /course/<slug> (see _redirects), so it needs absolute links. It is
+    # behind the sign in, so it stays out of search results and the sitemap.
     write("course.html", "course.html", {}, title=f"Course | {site['name']}",
-          scripts=["catalog", "course"])
+          root="/", noindex=True, base_scripts=["config", "data", "api", "app"],
+          scripts=["catalog", "progress", "course"])
     write("contact.html", "contact.html", load(pages / "contact.md", seo + ["label", "heading", "intro"]))
     write("login.html", "login.html", load(pages / "login.md", ["seo_title", "heading"]),
           scripts=["login"], noindex=True)
@@ -238,6 +302,7 @@ def build() -> int:
             updated = f"{updated.day} {updated:%B %Y}"
         write(f"{path.stem}.html", "legal.html", doc, updated=updated)
 
+    write_server_files(site, indexed)
     print(f"Build complete: {count} pages, {len(courses)} course file(s) in dist/")
     return 0
 

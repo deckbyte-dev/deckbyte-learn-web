@@ -43,8 +43,10 @@
     hour: "2-digit",
     minute: "2-digit",
   });
-  const tick = () => (clock.textContent = time.format(new Date()));
-  tick();
-  setInterval(tick, 15000);
-  clock.parentElement.hidden = false;
+  if (clock) {
+    const tick = () => (clock.textContent = time.format(new Date()));
+    tick();
+    setInterval(tick, 15000);
+    clock.parentElement.hidden = false;
+  }
 })();

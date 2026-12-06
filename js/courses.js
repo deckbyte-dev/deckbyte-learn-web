@@ -1,6 +1,6 @@
 // Shown when a course has no thumbnail, or it does not load.
 const placeholder = () =>
-  el("img", { src: "static/images/brand/icon.svg", alt: "", width: 80, height: 80, className: "mark" });
+  el("img", { src: "/static/images/brand/icon.svg", alt: "", width: 80, height: 80, className: "mark" });
 
 function thumbnail(course) {
   if (!course.thumbnail_url) return placeholder();
@@ -11,7 +11,7 @@ function thumbnail(course) {
 
 function card(course) {
   const extra = CATALOG[course.slug] || {};
-  const link = el("a", { href: `course.html?slug=${encodeURIComponent(course.slug)}` }, course.title);
+  const link = el("a", { href: courseUrl(course.slug) }, course.title);
   const item = el(
     "li",
     { className: "course" },

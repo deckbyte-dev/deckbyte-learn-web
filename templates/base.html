@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN"{% block htmlattr %}{% endblock %}>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{{ title }}</title>
   {% if description %}<meta name="description" content="{{ description }}">{% endif %}
-  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}<link rel="canonical" href="{{ page_url }}">{% endif %}
   <meta name="theme-color" content="#fafbf9">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="{{ site.name }}">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/static/images/brand/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,18 +17,23 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ title }}">
-  <meta property="og:url" content="{{ site.url }}/{{ '' if name == 'index.html' else name }}">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="{{ page_url }}">
+  {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
   <meta property="og:image" content="{{ site.url }}/static/images/og/default.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/static/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ root }}css/site.css?v={{ versions['css/site.css'] }}">
-  <script>document.documentElement.classList.add('js')</script>
+  <script src="{{ root }}js/boot.js?v={{ versions['js/boot.js'] }}"></script>
+  {% if jsonld %}<script type="application/ld+json">{{ jsonld|tojson }}</script>{% endif %}
   {% block head %}{% endblock %}
-  {% for script in ['config', 'data', 'api', 'ui', 'motion'] + scripts %}
+  {% for script in (base_scripts or ['config', 'data', 'api', 'ui', 'motion']) + scripts %}
   <script src="{{ root }}js/{{ script }}.js?v={{ versions['js/' ~ script ~ '.js'] }}" defer></script>
   {% endfor %}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+{% block header %}
   <header class="header">
     <div class="wrap">
       <a class="brand" href="{{ '/' if root else 'index.html' }}" aria-label="{{ site.name }} home"><img src="{{ root }}static/images/brand/logo.svg" width="1493" height="239" alt=""><span>Learn</span></a>
@@ -44,10 +52,12 @@
       </div>
     </div>
   </header>
+{% endblock %}
   <main id="main">
 {% block content %}{% endblock %}
   </main>
   {% block after %}{% endblock %}
+{% block footer %}
   <footer class="footer">
     <div class="wrap">
       <div class="footer-top">
@@ -78,5 +88,6 @@
       <p class="copyright">Copyright {{ site.copyright_year }} {{ site.legal_name }}. All rights reserved.</p>
     </div>
   </footer>
+{% endblock %}
 </body>
 </html>

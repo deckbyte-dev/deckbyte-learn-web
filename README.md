@@ -9,7 +9,9 @@ Edit `js/config.js` (API_URL, GOOGLE_CLIENT_ID) if needed, then:
 
     ./dev.sh
 
-Open http://localhost:3000. There is no watch mode: after a change, run
+Open http://localhost:3000. `./dev.sh` serves `dist/` like Cloudflare Pages does
+(`/course/<slug>` shows the course page, a missing page shows the 404 page).
+There is no watch mode: after a change, run
 `uv run build/build.py` in another terminal and refresh the browser.
 
 ## Add a course
@@ -71,7 +73,11 @@ these by hand.
 
 `css/site.css` is the whole design: light only, the logo green, thin rules.
 `js/motion.js` has the reveal on scroll, FAQ and hover effects.
-`js/data.js` is written by the build.
+`js/data.js` is written by the build. So are `robots.txt`, `sitemap.xml`,
+`_redirects` (the `/course/<slug>` rewrite) and `_headers` (security headers and
+the Content Security Policy). If a new script, API host or video host is added,
+update the policy in `write_server_files` in `build/build.py`, and keep `api_url`
+in `data/site.yaml` the same as in `js/config.js`.
 
 Messages shown by the scripts (locked lesson, loading errors) are still in `js/`.
 
@@ -81,7 +87,14 @@ Messages shown by the scripts (locked lesson, loading errors) are still in `js/`
 |---|---|
 | index, courses, about, contact, privacy, terms, 404 | No |
 | login | No, this is where you sign in |
-| course | Yes, then back to the same course |
+| course, at `/course/<slug>` | Yes, then back to the same course |
+
+The course page is the signed in app: a slim top bar (back, theme, account),
+no footer, the video on the left and the lessons on the right, and a dark
+theme that follows the system until the student picks one. Lesson progress
+("Mark complete", the lesson they stopped at) is kept in the browser's
+`localStorage` for now (`js/progress.js`), so it does not follow the student to
+another device until the API stores it.
 
 ## Deploy
 

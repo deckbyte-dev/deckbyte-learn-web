@@ -4,4 +4,4 @@ set -e
 cd "$(dirname "$(readlink -f "$0")")"
 uv run build/build.py
 cd dist
-exec python3 -m http.server "${1:-3000}"
+exec python3 ../build/serve.py "${1:-3000}"
