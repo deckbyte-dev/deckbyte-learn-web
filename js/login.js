@@ -38,7 +38,7 @@ async function init() {
   google.accounts.id.renderButton(box, {
     theme: "outline",
     size: "large",
-    shape: "square",
+    shape: "pill",
     width: Math.min(320, box.parentElement.clientWidth - 56),
   });
 }

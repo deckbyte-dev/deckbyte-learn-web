@@ -169,16 +169,18 @@ def write_server_files(site: dict, paths: list[str]) -> None:
         encoding="utf-8",
     )
     # One course page serves every course: /course/<slug> is rewritten to it.
-    (DIST / "_redirects").write_text("/course/* /course.html 200\n", encoding="utf-8")
+    # The target has no .html: Cloudflare answers a rewrite to /course.html with
+    # a redirect to /course, and the course name in the address is lost.
+    (DIST / "_redirects").write_text("/course/* /course 200\n", encoding="utf-8")
 
     api, google = site["api_url"], "https://accounts.google.com/gsi"
     csp = "; ".join([
         "default-src 'self'",
-        f"script-src 'self' {google}/client",
+        f"script-src 'self' {google}/client https://static.cloudflareinsights.com",  # and its web analytics
         f"style-src 'self' 'unsafe-inline' {google}/style",
         "img-src 'self' data: https:",
         "font-src 'self'",
-        f"connect-src 'self' {api} {google}/",
+        f"connect-src 'self' {api} {google}/ https://cloudflareinsights.com",
         f"frame-src https: {google}/",  # lesson videos come from the video host, so any https page
         "object-src 'none'",
         "base-uri 'self'",

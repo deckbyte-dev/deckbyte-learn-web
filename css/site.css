@@ -236,6 +236,7 @@ section[id] { scroll-margin-top: 4.5rem; }
 .card > img { width: 2.5rem; }
 .card p { color: var(--muted); font-size: 0.975rem; }
 #google-btn { min-height: 44px; max-width: 100%; }
+#google-btn iframe { max-width: none; } /* Google draws 10px of margin around the button */
 #error:empty { display: none; }
 #error { color: #b42318; }
 .code { font-size: clamp(5rem, 20vw, 12rem); font-weight: 300; letter-spacing: -0.06em; line-height: 1; color: var(--green); }
