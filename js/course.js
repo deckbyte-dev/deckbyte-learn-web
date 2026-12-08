@@ -19,6 +19,7 @@ let user = null;
 let lessons = [];
 let rows = []; // the lesson buttons, in the order of `lessons`
 let progress = null;
+const saving = new Set(); // lesson ids whose "complete" is on its way to the API
 let current = -1;
 let request = 0; // ignore answers for a lesson the student has already left
 
@@ -97,9 +98,35 @@ function paintComplete() {
   button.hidden = !lesson || isLocked(lesson);
   if (button.hidden) return;
   const done = progress.isDone(lesson.id);
+  button.disabled = saving.has(lesson.id);
   button.setAttribute("aria-pressed", done);
   button.textContent = done ? "Completed" : "Mark complete";
   button.classList.toggle("is-done", done);
+}
+
+async function toggleComplete() {
+  const index = current;
+  const { id } = lessons[index];
+  if (saving.has(id)) return;
+  const completed = !progress.isDone(id);
+  const repaint = () => {
+    paintRow(index);
+    paintProgress();
+    paintComplete();
+  };
+
+  saving.add(id);
+  progress.mark(id, completed);
+  $("save-error").textContent = "";
+  repaint();
+  try {
+    await progress.save(id, completed);
+  } catch {
+    progress.mark(id, !completed); // not saved: show it as it was
+    $("save-error").textContent = `Could not save your progress for \u201c${lessons[index].title}\u201d. Try again.`;
+  }
+  saving.delete(id);
+  repaint();
 }
 
 async function select(index, { reveal = false } = {}) {
@@ -118,6 +145,7 @@ async function select(index, { reveal = false } = {}) {
   $("next").disabled = index === lessons.length - 1;
   document.title = `${lesson.title} | ${course.title} | Deckbyte Learn`;
   paintComplete();
+  $("save-error").textContent = "";
 
   // Remember the place and make the address point at this lesson.
   progress.setLast(lesson.id);
@@ -251,14 +279,19 @@ function showMissing(text) {
   $("missing").hidden = false;
 }
 
-// Which lesson to open: the one in the address, then where the student stopped,
-// then the free intro, then the first lesson that is open to them.
+// Which lesson to open: the one in the address, then where the student stopped
+// in this browser, then (on a new device) the first one not yet completed, then
+// the free intro or the first lesson that is open to them.
 function firstLesson() {
   const wanted = new URLSearchParams(location.search).get("lesson");
   const byId = (id) => lessons.findIndex((lesson) => String(lesson.id) === String(id));
   for (const id of [wanted, progress.last()]) {
     const index = id == null ? -1 : byId(id);
     if (index >= 0) return index;
+  }
+  if (lessons.some((lesson) => progress.isDone(lesson.id))) {
+    const next = lessons.findIndex((lesson) => !isLocked(lesson) && !progress.isDone(lesson.id));
+    if (next >= 0) return next;
   }
   const intro = lessons.findIndex((lesson) => lesson.is_free_preview);
   const open = intro >= 0 ? intro : lessons.findIndex((lesson) => !isLocked(lesson));
@@ -294,7 +327,7 @@ async function init() {
 
   const extra = CATALOG[course.slug] || {};
   lessons = [...course.lessons].sort((a, b) => a.position - b.position);
-  progress = progressStore(user.id ?? user.email, course.slug);
+  progress = progressStore(user.id, course.slug, lessons);
 
   document.title = `${course.title} | Deckbyte Learn`;
   $("title").textContent = course.title;
@@ -316,12 +349,7 @@ async function init() {
 
   $("prev").addEventListener("click", () => select(current - 1));
   $("next").addEventListener("click", () => select(current + 1));
-  $("complete").addEventListener("click", () => {
-    progress.toggleDone(lessons[current].id);
-    paintRow(current);
-    paintProgress();
-    paintComplete();
-  });
+  $("complete").addEventListener("click", toggleComplete);
 
   $("checking").hidden = true;
   $("learn").hidden = false;

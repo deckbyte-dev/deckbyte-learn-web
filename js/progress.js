@@ -1,36 +1,39 @@
-// Where a student is in a course: the lesson they were on and the lessons they
-// marked complete. Saved in this browser, per account and course, so it does
-// not follow them to another phone until the API stores it.
-function progressStore(userKey, slug) {
+// Where a student is in a course. Completed lessons are saved by the API, so
+// they follow the student to any device. The lesson they were last on is only
+// remembered in this browser.
+function progressStore(userKey, slug, lessons) {
   const key = `learn-progress:${userKey}:${slug}`;
-  let data = { last: null, done: [] };
+  const done = new Set(lessons.filter((lesson) => lesson.completed).map((lesson) => lesson.id));
+  let last = null;
   try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (saved && Array.isArray(saved.done)) data = { last: saved.last ?? null, done: saved.done };
+    last = JSON.parse(localStorage.getItem(key))?.last ?? null;
   } catch {
     // nothing saved yet, or storage is blocked
   }
-  const save = () => {
-    try {
-      localStorage.setItem(key, JSON.stringify(data));
-    } catch {
-      // storage full or blocked: progress lasts for this visit only
-    }
-  };
+  const mark = (id, completed) => (completed ? done.add(id) : done.delete(id));
+
   return {
-    last: () => data.last,
-    isDone: (id) => data.done.includes(id),
-    countDone: (ids) => ids.filter((id) => data.done.includes(id)).length,
+    last: () => last,
+    isDone: (id) => done.has(id),
+    countDone: (ids) => ids.filter((id) => done.has(id)).length,
     setLast(id) {
-      if (data.last === id) return;
-      data.last = id;
-      save();
+      last = id;
+      try {
+        localStorage.setItem(key, JSON.stringify({ last }));
+      } catch {
+        // storage full or blocked: remembered for this visit only
+      }
     },
-    toggleDone(id) {
-      const done = !data.done.includes(id);
-      data.done = done ? [...data.done, id] : data.done.filter((other) => other !== id);
-      save();
-      return done;
+    // Changes at once, so the page can show it. save() sends it to the API.
+    mark,
+    async save(id, completed) {
+      const res = await api(`/api/lessons/${id}/progress`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ completed }),
+      });
+      if (res.status === 401) goToLogin();
+      if (!res.ok) throw new Error(res.status);
     },
   };
 }

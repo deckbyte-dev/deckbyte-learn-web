@@ -91,10 +91,10 @@ Messages shown by the scripts (locked lesson, loading errors) are still in `js/`
 
 The course page is the signed in app: a slim top bar (back, theme, account),
 no footer, the video on the left and the lessons on the right, and a dark
-theme that follows the system until the student picks one. Lesson progress
-("Mark complete", the lesson they stopped at) is kept in the browser's
-`localStorage` for now (`js/progress.js`), so it does not follow the student to
-another device until the API stores it.
+theme that follows the system until the student picks one. "Mark complete" is
+saved by the API (`PUT /api/lessons/<id>/progress`, so the API's CORS settings
+must allow `PUT`). The lesson the student was last on is kept only in the
+browser (`js/progress.js`).
 
 ## Deploy
 
