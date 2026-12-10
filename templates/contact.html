@@ -1,16 +1,26 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="wrap page-head">
-  <p class="label">{{ page.label }}</p>
-  <h1>{{ page.heading|words }}</h1>
-  <p class="lead">{{ page.intro }}</p>
+<section class="stage stage-sm" aria-labelledby="page-title">
+  {% include "partials/stage_bg.html" %}
+  <div class="wrap stage-inner">
+    <div class="hud"><span>{{ page.label }}</span></div>
+    <div class="stage-main has-index">
+      <div class="stage-copy">
+        <h1 id="page-title">{{ page.heading|words }}</h1>
+        <p class="lead">{{ page.intro }}</p>
+      </div>
+      <nav class="index" aria-label="Contact">
+        <p class="index-head"><span>Reach us</span><span>03</span></p>
+        <ol class="index-list">
+          <li style="--i:0"><a class="row" href="{{ wa }}" target="_blank" rel="noopener"><span class="n">01</span><span class="t">WhatsApp</span><span class="p">Chat</span><span class="go" aria-hidden="true">&#8599;</span></a></li>
+          <li style="--i:1"><a class="row" href="tel:{{ site.phone_e164 }}"><span class="n">02</span><span class="t">{{ site.phone_display }}</span><span class="p">Call</span><span class="go" aria-hidden="true">&#8599;</span></a></li>
+          <li style="--i:2"><a class="row" href="mailto:{{ site.email }}"><span class="n">03</span><span class="t">{{ site.email }}</span><span class="p">Email</span><span class="go" aria-hidden="true">&#8599;</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
 </section>
 <section class="wrap cta-wrap">
-  <ul class="big-links">
-    <li data-reveal><a href="{{ wa }}" target="_blank" rel="noopener">WhatsApp</a></li>
-    <li data-reveal style="--i:1"><a href="tel:{{ site.phone_e164 }}">{{ site.phone_display }}</a></li>
-    <li data-reveal style="--i:2"><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-  </ul>
-  <div class="lead">{{ html|safe }}</div>
+  <div class="note" data-reveal>{{ html|safe }}</div>
 </section>
 {% endblock %}

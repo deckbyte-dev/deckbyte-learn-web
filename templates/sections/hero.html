@@ -1,22 +1,40 @@
-<div class="hero-area">
-  <div class="hero-dots" aria-hidden="true"></div>
-  <div class="shapes" aria-hidden="true">
-    <canvas></canvas>
-    {% for tone in ["green", "mint", "white", "green", "mint", "white"] %}
-    <div class="shape shape-{{ loop.index }}" data-tone="{{ tone }}"></div>
-    {% endfor %}
-  </div>
-  <section class="wrap hero">
-    <div>
-      {% if s.eyebrow %}<p class="label">{{ s.eyebrow }}</p>{% endif %}
-      <h1>{{ s.heading|words }}</h1>
+<section class="stage" aria-labelledby="hero-title">
+  <div class="stage-bg" aria-hidden="true">
+    <i class="blob blob-a"></i><i class="blob blob-b"></i>
+    <div class="orbit">
+      <svg class="orbit-b" viewBox="0 0 800 800" focusable="false">
+        <defs><path id="orbit-path-b" d="M400,400 m-215,0 a215,215 0 1,1 430,0 a215,215 0 1,1 -430,0"/></defs>
+        <circle cx="400" cy="400" r="270" fill="none"/>
+        <text><textPath href="#orbit-path-b" textLength="1330" lengthAdjust="spacing">DECKBYTE LEARN &#8226; VIDEO COURSES &#8226; LEARN AT YOUR OWN PACE &#8226; FREE INTRO LESSON &#8226; WATCH ANYTIME &#8226;</textPath></text>
+      </svg>
     </div>
-    <div class="hero-foot">
+    <div class="spot"></div>
+    <div class="grain"></div>
+  </div>
+  <div class="wrap stage-inner">
+    <div class="hud">
+      <span>{{ s.eyebrow }}</span>
+      {% if s.badge %}<span class="badge">{{ s.badge }}</span>{% endif %}
+    </div>
+    <div class="stage-main">
+      <h1 id="hero-title" aria-label="{{ s.heading }}">
+        {% for line in s.lines or [s.heading] %}
+        <span class="line l{{ loop.index }}" style="--l:{{ loop.index0 }}" aria-hidden="true">{{ line|words }}</span>
+        {% endfor %}
+      </h1>
+      <aside class="index" data-index aria-label="Courses" hidden>
+        <p class="index-head"><span>Courses</span><span data-count></span></p>
+        <ol class="index-list"></ol>
+      </aside>
+    </div>
+    <div class="stage-foot">
       <div class="lead">{{ s.html|safe }}</div>
       <div class="actions">
         {% if s.primary_cta %}<a class="btn" href="{{ s.primary_cta.href }}">{{ s.primary_cta.label }}</a>{% endif %}
         {% if s.secondary_cta %}<a class="btn btn-quiet" href="{{ s.secondary_cta.href }}">{{ s.secondary_cta.label }}</a>{% endif %}
       </div>
+      <span class="cue" aria-hidden="true">Scroll</span>
     </div>
-  </section>
-</div>
+  </div>
+  <div class="peek" aria-hidden="true"></div>
+</section>

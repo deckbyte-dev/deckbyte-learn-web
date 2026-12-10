@@ -1,5 +1,6 @@
 ---
 type: cta
+tone: dark
 heading: Try a lesson first
 primary_cta: { label: Explore courses, href: courses.html }
 ---

@@ -1,14 +1,3 @@
-// Shown when a course has no thumbnail, or it does not load.
-const placeholder = () =>
-  el("img", { src: "/static/images/brand/icon.svg", alt: "", width: 80, height: 80, className: "mark" });
-
-function thumbnail(course) {
-  if (!course.thumbnail_url) return placeholder();
-  const image = el("img", { src: course.thumbnail_url, alt: "", width: 1280, height: 720, loading: "lazy" });
-  image.addEventListener("error", () => image.replaceWith(placeholder()));
-  return image;
-}
-
 function card(course) {
   const extra = CATALOG[course.slug] || {};
   const link = el("a", { href: courseUrl(course.slug) }, course.title);
@@ -24,7 +13,7 @@ function card(course) {
       el(
         "div",
         { className: "course-meta" },
-        course.price > 0 && el("span", {}, rupees(course.price)),
+        el("span", { className: "price" }, course.price > 0 ? rupees(course.price) : "Free"),
         el("span", { ariaHidden: "true" }, "View course →"),
       ),
     ),
@@ -46,7 +35,12 @@ async function init() {
     if (!res.ok) throw new Error(res.status);
     const courses = await res.json();
     if (!courses.length) showStatus("New courses will show up here.");
-    else list.replaceChildren(...courses.map(card));
+    else {
+      list.replaceChildren(...courses.map(card));
+      const count = document.querySelector("[data-count]");
+      count.textContent = `${String(courses.length).padStart(2, "0")} ${courses.length === 1 ? "course" : "courses"}`;
+      count.hidden = false;
+    }
   } catch {
     showStatus("We could not load the courses. Refresh the page and try once more.");
   }

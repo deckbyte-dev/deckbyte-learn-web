@@ -1,9 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="center">
-  <p class="code" aria-hidden="true">404</p>
-  <h1>{{ page.heading }}</h1>
-  <div class="lead">{{ html|safe }}</div>
-  <p class="actions">{% for link in page.links %}<a class="btn{% if not loop.first %} btn-quiet{% endif %}" href="/{{ link.href }}">{{ link.label }}</a>{% endfor %}</p>
+<section class="stage stage-center">
+  {% include "partials/stage_bg.html" %}
+  <div class="wrap center-in lost">
+    <p class="code hl" aria-hidden="true">404</p>
+    <h1>{{ page.heading }}</h1>
+    <div class="lead">{{ html|safe }}</div>
+    <p class="actions">{% for link in page.links %}<a class="btn{% if not loop.first %} btn-quiet{% endif %}" href="/{{ link.href }}">{{ link.label }}</a>{% endfor %}</p>
+  </div>
 </section>
 {% endblock %}

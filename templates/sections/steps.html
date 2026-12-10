@@ -1,4 +1,4 @@
-<section class="section rule"{% if s.id %} id="{{ s.id }}"{% endif %}>
+<section class="section rule{% if s.tone == 'dark' %} dark{% endif %}"{% if s.id %} id="{{ s.id }}"{% endif %}>
   <div class="wrap split">
     <h2 data-reveal>{{ s.heading }}</h2>
     <ol class="rows">

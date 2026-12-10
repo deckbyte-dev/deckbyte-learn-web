@@ -42,11 +42,17 @@ def md(text) -> Markup:
 
 
 def words(text) -> Markup:
-    """Wrap each word so CSS can bring them in one by one."""
-    return Markup(" ").join(
-        Markup('<span class="w" style="--i:{}">{}</span>').format(i, word)
-        for i, word in enumerate(str(text).split())
-    )
+    """Wrap each word so CSS can bring them in one by one. Words between
+    asterisks (*Sell it.*) also get the accent class `hl`."""
+    out, accent = [], False
+    for i, word in enumerate(str(text).split()):
+        clean = word.strip("*")
+        if word.startswith("*"):
+            accent = True
+        out.append(Markup('<span class="{}" style="--i:{}">{}</span>').format("w hl" if accent else "w", i, clean))
+        if word.endswith("*") and clean:
+            accent = False
+    return Markup(" ").join(out)
 
 
 def load(path: Path, required=()) -> dict:
@@ -278,7 +284,7 @@ def build() -> int:
     }
     for name, folder in (("index.html", "home"), ("about.html", "about")):
         write(name, "page.html", load(CONTENT / folder / "index.md", seo),
-              scripts=["shapes"] if folder == "home" else [],
+              scripts=["catalog", "hero"] if folder == "home" else [],
               sections=sections_of(CONTENT / folder, instructors),
               jsonld=organization if folder == "home" else None)
 

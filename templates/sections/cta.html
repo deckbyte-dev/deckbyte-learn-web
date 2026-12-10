@@ -1,4 +1,4 @@
-<section class="rule">
+<section class="rule{% if s.tone == 'dark' %} dark{% endif %}">
   <div class="wrap section closing" data-reveal>
     <h2 class="closing-title">{{ s.heading|words }}</h2>
     <div class="lead">{{ s.html|safe }}</div>

@@ -1,14 +1,17 @@
 {% extends "base.html" %}
 {% block head %}<script src="https://accounts.google.com/gsi/client" async defer></script>{% endblock %}
 {% block content %}
-<section class="center">
-  <div class="card">
-    <img src="static/images/brand/icon.svg" width="40" height="40" alt="">
-    <h1>{{ page.heading }}</h1>
-    {{ html|safe }}
-    <div id="google-btn"></div>
-    <p id="error" role="alert"></p>
-    <noscript><p>Turn on JavaScript to sign in.</p></noscript>
+<section class="stage stage-center">
+  {% include "partials/stage_bg.html" %}
+  <div class="wrap center-in">
+    <div class="card">
+      <img src="static/images/brand/icon.svg" width="40" height="40" alt="">
+      <h1>{{ page.heading }}</h1>
+      {{ html|safe }}
+      <div id="google-btn"></div>
+      <p id="error" role="alert"></p>
+      <noscript><p>Turn on JavaScript to sign in.</p></noscript>
+    </div>
   </div>
 </section>
 {% endblock %}

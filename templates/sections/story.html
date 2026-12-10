@@ -1,7 +1,12 @@
-<section class="wrap page-head">
-  <p class="label">{{ page.label }}</p>
-  <h1>{{ s.heading|words }}</h1>
-</section>
-<section class="wrap section rule">
-  <div class="statement" data-reveal>{{ s.html|safe }}</div>
+<section class="stage stage-sm" aria-labelledby="page-title">
+  {% include "partials/stage_bg.html" %}
+  <div class="wrap stage-inner">
+    <div class="hud"><span>{{ page.label }}</span></div>
+    <div class="stage-main">
+      <h1 id="page-title">{{ s.heading|words }}</h1>
+    </div>
+    <div class="stage-foot">
+      <div class="statement" data-reveal>{{ s.html|safe }}</div>
+    </div>
+  </div>
 </section>

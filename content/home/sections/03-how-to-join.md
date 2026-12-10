@@ -1,5 +1,6 @@
 ---
 type: steps
+tone: dark
 id: how-to-join
 heading: How to join
 items:

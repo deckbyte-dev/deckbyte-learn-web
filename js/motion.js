@@ -64,7 +64,7 @@
     lit = null;
   };
   document.addEventListener("pointermove", (e) => {
-    const area = e.target.closest?.(".hero-area, .locked");
+    const area = e.target.closest?.(".stage, .locked");
     if (area !== lit) unlit();
     if (!area) return;
     lit = area;
