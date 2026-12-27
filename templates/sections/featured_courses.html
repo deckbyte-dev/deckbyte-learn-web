@@ -1,30 +1,20 @@
-{% if featured|length == 1 %}
-{% set course = featured[0] %}
-<section class="section rule">
-  <div class="wrap featured">
-    <a class="thumb" href="course.html?slug={{ course.course_slug }}" tabindex="-1" aria-hidden="true" data-reveal><img src="{{ course.thumbnail }}" width="1280" height="720" alt=""></a>
-    <div class="featured-body" data-reveal style="--i:1">
-      {% if s.eyebrow %}<p class="label">{{ s.eyebrow }}</p>{% endif %}
-      <h2>{{ course.title }}</h2>
-      <div class="lead">{{ course.html|safe }}</div>
-      <a class="btn" href="course.html?slug={{ course.course_slug }}">{{ s.button }}</a>
-    </div>
-  </div>
-</section>
-{% elif featured %}
-<section class="section rule">
+{% if featured %}
+<section class="section">
   <div class="wrap">
-    <h2 data-reveal>{{ s.heading }}</h2>
-    <ul class="featured-grid">
+    {% include "sections/section_head.html" %}
+    <ul class="courses" data-home-courses>
       {% for course in featured %}
-      <li data-reveal style="--i:{{ loop.index0 % 3 }}">
-        <a class="thumb" href="course.html?slug={{ course.course_slug }}" tabindex="-1" aria-hidden="true"><img src="{{ course.thumbnail }}" width="1280" height="720" alt="" loading="lazy"></a>
-        <h3>{{ course.title }}</h3>
-        <div class="muted">{{ course.html|safe }}</div>
-        <a class="btn btn-quiet btn-small" href="course.html?slug={{ course.course_slug }}" aria-label="{{ s.button }}: {{ course.title }}">{{ s.button }}</a>
+      <li class="course">
+        <div class="thumb"><img src="{{ course.thumbnail }}" width="1280" height="720" alt="" loading="lazy"></div>
+        <div class="course-body">
+          <h3><a href="course.html?slug={{ course.course_slug }}">{{ course.title }}</a></h3>
+          {{ course.html|safe }}
+          <div class="course-meta"><span class="course-go" aria-hidden="true">{{ s.button }} &#8594;</span></div>
+        </div>
       </li>
       {% endfor %}
     </ul>
+    <p class="section-more"><a class="btn btn-outline" href="courses.html">All courses</a></p>
   </div>
 </section>
 {% endif %}

@@ -1,26 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-<section class="stage stage-sm" aria-labelledby="page-title">
-  {% include "partials/stage_bg.html" %}
-  <div class="wrap stage-inner">
-    <div class="hud"><span>{{ page.label }}</span></div>
-    <div class="stage-main has-index">
-      <div class="stage-copy">
-        <h1 id="page-title">{{ page.heading|words }}</h1>
-        <p class="lead">{{ page.intro }}</p>
-      </div>
-      <nav class="index" aria-label="Contact">
-        <p class="index-head"><span>Reach us</span><span>03</span></p>
-        <ol class="index-list">
-          <li style="--i:0"><a class="row" href="{{ wa }}" target="_blank" rel="noopener"><span class="n">01</span><span class="t">WhatsApp</span><span class="p">Chat</span><span class="go" aria-hidden="true">&#8599;</span></a></li>
-          <li style="--i:1"><a class="row" href="tel:{{ site.phone_e164 }}"><span class="n">02</span><span class="t">{{ site.phone_display }}</span><span class="p">Call</span><span class="go" aria-hidden="true">&#8599;</span></a></li>
-          <li style="--i:2"><a class="row" href="mailto:{{ site.email }}"><span class="n">03</span><span class="t">{{ site.email }}</span><span class="p">Email</span><span class="go" aria-hidden="true">&#8599;</span></a></li>
-        </ol>
-      </nav>
-    </div>
-  </div>
-</section>
-<section class="wrap cta-wrap">
-  <div class="note" data-reveal>{{ html|safe }}</div>
+{% set head_eyebrow = page.label %}
+{% set head_title = page.heading %}
+{% set head_text = page.intro %}
+{% include "partials/page_head.html" %}
+<section class="wrap contact">
+  <ul class="contact-cards">
+    <li><a href="{{ wa }}" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/></svg></span><strong>WhatsApp</strong><span>Chat with us</span><em>Open chat &#8594;</em></a></li>
+    <li><a href="tel:{{ site.phone_e164 }}"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></span><strong>Phone</strong><span>{{ site.phone_display }}</span><em>Call us &#8594;</em></a></li>
+    <li><a href="mailto:{{ site.email }}"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></span><strong>Email</strong><span>{{ site.email }}</span><em>Write to us &#8594;</em></a></li>
+  </ul>
+  <div class="note">{{ html|safe }}</div>
 </section>
 {% endblock %}

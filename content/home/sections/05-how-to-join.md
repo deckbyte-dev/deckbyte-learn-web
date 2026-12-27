@@ -1,13 +1,13 @@
 ---
 type: steps
-tone: dark
 id: how-to-join
+eyebrow: How it works
 heading: How to join
 items:
   - title: Watch the intro
-    text: Sign in with your Google account and play the free lesson.
+    text: Open a course and play the free lesson. No sign up needed.
   - title: Message us
-    text: Tap the WhatsApp button on the course page. We will share the UPI payment details.
+    text: Sign in with Google, then tap the WhatsApp button on the course page. We will share the UPI details.
   - title: Pay by UPI
     text: Send us the payment confirmation along with the email you used to sign in.
   - title: Start learning

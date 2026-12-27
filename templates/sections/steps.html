@@ -1,9 +1,9 @@
-<section class="section rule{% if s.tone == 'dark' %} dark{% endif %}"{% if s.id %} id="{{ s.id }}"{% endif %}>
-  <div class="wrap split">
-    <h2 data-reveal>{{ s.heading }}</h2>
-    <ol class="rows">
+<section class="section"{% if s.id %} id="{{ s.id }}"{% endif %}>
+  <div class="wrap">
+    {% include "sections/section_head.html" %}
+    <ol class="steps">
       {% for step in s['items'] %}
-      <li data-reveal style="--i:{{ loop.index0 }}"><span class="no">{{ '%02d'|format(loop.index) }}</span><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
+      <li><span class="step-no" aria-hidden="true">{{ loop.index }}</span><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
       {% endfor %}
     </ol>
   </div>

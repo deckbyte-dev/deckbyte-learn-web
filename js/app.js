@@ -1,18 +1,6 @@
-// The top bar of the course page: theme button, then sign in or the account menu.
+// The top bar of the course page: sign in or the account menu.
 (function () {
   const bar = document.querySelector(".appbar");
-
-  // Theme. The button shows the theme you would switch to.
-  const toggle = bar.querySelector("[data-theme-toggle]");
-  function label() {
-    const next = LearnTheme.current() === "dark" ? "light" : "dark";
-    toggle.setAttribute("aria-label", `Switch to ${next} theme`);
-  }
-  toggle.addEventListener("click", () => {
-    LearnTheme.set(LearnTheme.current() === "dark" ? "light" : "dark");
-    label();
-  });
-  label();
 
   // Account menu.
   const account = bar.querySelector("[data-account]");

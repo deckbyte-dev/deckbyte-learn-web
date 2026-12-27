@@ -60,7 +60,6 @@ function showLocked() {
       "div",
       { className: "locked" },
       backdrop,
-      el("div", { className: "locked-dots", ariaHidden: "true" }),
       el(
         "div",
         { className: "locked-body" },

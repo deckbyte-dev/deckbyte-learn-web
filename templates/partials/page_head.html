@@ -1,0 +1,9 @@
+{# The top of an inner page. Set head_eyebrow, head_title (words between asterisks
+   get the gradient) and, if wanted, head_text before including it. #}
+<section class="page-head" aria-labelledby="page-title">
+  <div class="wrap page-head-in">
+    {% if head_eyebrow %}<p class="eyebrow">{{ head_eyebrow }}</p>{% endif %}
+    <h1 id="page-title">{% set parts = head_title.split('*') %}{% for part in parts %}{% if loop.index0 % 2 %}<i class="grad">{{ part }}</i>{% else %}{{ part }}{% endif %}{% endfor %}</h1>
+    {% if head_text %}<div class="page-head-text">{{ head_text }}</div>{% endif %}
+  </div>
+</section>

@@ -34,8 +34,10 @@ file name must be the course slug.
 
 ## Featured courses on the home page
 
-Add a Markdown file to `content/home/featured-courses/` and build. It shows up
-on its own, newest first. One course is shown large, two or more as a grid.
+The home page shows the courses of the admin panel (up to six), so a new course
+appears by itself. A Markdown file in `content/home/featured-courses/` is what
+the page shows until they load, or if the API does not answer. One course is
+shown as a wide card, two or more as a grid.
 
 ```markdown
 ---
@@ -52,8 +54,7 @@ Name the file after the course slug in the admin panel (`my-course.md`), or set
 `thumbnail` is either a file in `static/course-thumbnails/` or a full
 `https://` link (for example the R2 link of the admin upload).
 
-`show: false` hides one. The home page does not read the admin panel, so change
-these by hand.
+`show: false` hides one. With no file at all the courses section is left out.
 
 ## Where things are
 
@@ -66,13 +67,16 @@ these by hand.
 | `content/legal/` | One page per file. `published: false` skips it |
 | `content/courses/` | One file per course |
 | `data/site.yaml` | Contact details, WhatsApp number, menu, footer, social links |
-| `data/instructors.yaml` | People |
+| `data/instructors.yaml` | People. Everyone here shows on the home page |
 | `templates/` | Jinja2. Header and footer are in `base.html` |
 | `build/build.py` | The build. It stops with a message when something is missing |
 | `css/`, `js/`, `static/` | Copied into `dist/` as they are |
 
-`css/site.css` is the whole design: light only, the logo green, thin rules.
-`js/motion.js` has the reveal on scroll, FAQ and hover effects.
+`css/site.css` is the design of the website, `css/app.css` of the course page
+only (its own colours and dark theme). The website uses Plus Jakarta Sans
+(`static/fonts/plus-jakarta-sans/`) on both. Both
+have light and dark themes: the website starts light and the course page dark,
+and the theme picked with the button applies to both (`js/boot.js`).
 `js/data.js` is written by the build. So are `robots.txt`, `sitemap.xml`,
 `_redirects` (the `/course/<slug>` rewrite) and `_headers` (security headers and
 the Content Security Policy). If a new script, API host or video host is added,

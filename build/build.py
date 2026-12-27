@@ -28,7 +28,7 @@ SECTION_FIELDS = {
     "cta": ["heading"],
     "story": ["heading"],
     "features": ["heading", "items"],
-    "team": ["heading", "people"],
+    "team": ["heading"],
 }
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 
@@ -39,20 +39,6 @@ class BuildError(Exception):
 
 def md(text) -> Markup:
     return Markup(markdown.markdown(str(text)))
-
-
-def words(text) -> Markup:
-    """Wrap each word so CSS can bring them in one by one. Words between
-    asterisks (*Sell it.*) also get the accent class `hl`."""
-    out, accent = [], False
-    for i, word in enumerate(str(text).split()):
-        clean = word.strip("*")
-        if word.startswith("*"):
-            accent = True
-        out.append(Markup('<span class="{}" style="--i:{}">{}</span>').format("w hl" if accent else "w", i, clean))
-        if word.endswith("*") and clean:
-            accent = False
-    return Markup(" ").join(out)
 
 
 def load(path: Path, required=()) -> dict:
@@ -221,7 +207,7 @@ def build() -> int:
         lstrip_blocks=True,
         undefined=ChainableUndefined,
     )
-    env.filters.update(md=md, words=words)
+    env.filters.update(md=md)
     env.globals.update(
         site=site,
         instructors=instructors,
@@ -284,7 +270,7 @@ def build() -> int:
     }
     for name, folder in (("index.html", "home"), ("about.html", "about")):
         write(name, "page.html", load(CONTENT / folder / "index.md", seo),
-              scripts=["catalog", "hero"] if folder == "home" else [],
+              scripts=["catalog", "home"] if folder == "home" else [],
               sections=sections_of(CONTENT / folder, instructors),
               jsonld=organization if folder == "home" else None)
 
@@ -294,7 +280,7 @@ def build() -> int:
     # Served at /course/<slug> (see _redirects), so it needs absolute links. It is
     # behind the sign in, so it stays out of search results and the sitemap.
     write("course.html", "course.html", {}, title=f"Course | {site['name']}",
-          root="/", noindex=True, base_scripts=["config", "data", "api", "app"],
+          root="/", noindex=True, stylesheet="css/app.css", base_scripts=["config", "data", "api", "app"],
           scripts=["catalog", "progress", "course"])
     write("contact.html", "contact.html", load(pages / "contact.md", seo + ["label", "heading", "intro"]))
     write("login.html", "login.html", load(pages / "login.md", ["seo_title", "heading", "phone_heading", "phone_text"]),

@@ -1,4 +1,4 @@
-// Header (menu, signed in state) and the footer clock. Loaded on every page.
+// Header: the menu and the signed in state. Loaded on every public page.
 (function () {
   const header = document.querySelector(".header");
   const toggle = header.querySelector(".menu-toggle");
@@ -6,7 +6,7 @@
   function menu(open) {
     header.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", open);
-    toggle.textContent = open ? "Close" : "Menu";
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Menu");
   }
   toggle.addEventListener("click", () => menu(!header.classList.contains("open")));
   header.querySelector(".nav").addEventListener("click", (e) => {
@@ -36,17 +36,4 @@
     out.hidden = false;
     signin.hidden = true;
   });
-
-  const clock = document.querySelector("[data-clock]");
-  const time = new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-  if (clock) {
-    const tick = () => (clock.textContent = time.format(new Date()));
-    tick();
-    setInterval(tick, 15000);
-    clock.parentElement.hidden = false;
-  }
 })();

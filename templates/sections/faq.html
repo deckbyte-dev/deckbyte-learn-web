@@ -1,13 +1,14 @@
-<section class="section rule">
-  <div class="wrap split">
-    <h2 data-reveal>{{ s.heading }}</h2>
-    <div data-reveal>
-      <div class="faq-list">
-        {% for item in s['items'] %}
-        <details class="faq" name="faq"><summary><h3>{{ item.q }}</h3></summary><div>{{ item.a|md }}</div></details>
-        {% endfor %}
-      </div>
-      {% if s.button %}<p class="actions"><a class="btn btn-quiet" href="{{ wa }}" target="_blank" rel="noopener">{{ s.button }}</a></p>{% endif %}
+<section class="section">
+  <div class="wrap faq-grid">
+    <div class="faq-side">
+      <h2>{{ s.heading }}</h2>
+      <p>Something else on your mind? Message us.</p>
+      {% if s.button %}<a class="btn btn-outline" href="{{ wa }}" target="_blank" rel="noopener">{{ s.button }}</a>{% endif %}
+    </div>
+    <div class="faq-list">
+      {% for item in s['items'] %}
+      <details class="faq" name="faq"{% if loop.first %} open{% endif %}><summary><h3>{{ item.q }}</h3></summary><div>{{ item.a|md }}</div></details>
+      {% endfor %}
     </div>
   </div>
 </section>

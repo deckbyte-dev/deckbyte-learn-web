@@ -82,7 +82,7 @@ async function init() {
   });
   const box = document.getElementById("google-btn");
   google.accounts.id.renderButton(box, {
-    theme: "outline",
+    theme: document.documentElement.dataset.theme === "dark" ? "filled_black" : "outline",
     size: "large",
     shape: "pill",
     width: Math.min(320, box.parentElement.clientWidth - 56),

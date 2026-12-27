@@ -1,26 +1,3 @@
-function card(course) {
-  const extra = CATALOG[course.slug] || {};
-  const link = el("a", { href: courseUrl(course.slug) }, course.title);
-  const item = el(
-    "li",
-    { className: "course" },
-    el("div", { className: "thumb" }, thumbnail(course)),
-    el(
-      "div",
-      { className: "course-body" },
-      el("h2", {}, link),
-      el("p", {}, course.description || extra.summary || ""),
-      el(
-        "div",
-        { className: "course-meta" },
-        el("span", { className: "price" }, course.price > 0 ? rupees(course.price) : "Free"),
-        el("span", { ariaHidden: "true" }, "View course →"),
-      ),
-    ),
-  );
-  return item;
-}
-
 function showStatus(text) {
   document.getElementById("courses").replaceChildren();
   const status = document.getElementById("status");

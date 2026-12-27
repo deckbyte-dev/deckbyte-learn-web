@@ -1,20 +1,18 @@
 // Runs first, in <head>, before the page is painted. Marks the page as
-// scripted, and on the course (app) pages picks the colour theme so there is
-// never a flash of the wrong one.
+// scripted and picks the colour theme, so there is never a flash of the wrong
+// one. Also runs the theme button.
 (function () {
   const root = document.documentElement;
   root.classList.add("js");
-  if (!root.classList.contains("app")) return;
 
   const KEY = "learn-theme";
-  const COLORS = { light: "#fafbf9", dark: "#181818" };
-  const system = matchMedia("(prefers-color-scheme: dark)");
+  const COLORS = { light: "#f8f7fe", dark: "#0d0b1d" };
 
   let saved = null;
   try {
     saved = localStorage.getItem(KEY);
   } catch {
-    // storage blocked: follow the system
+    // storage blocked: the default applies
   }
   if (saved !== "light" && saved !== "dark") saved = null;
 
@@ -22,24 +20,29 @@
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", COLORS[theme]);
   }
-  const preferred = () => saved || (system.matches ? "dark" : "light");
-  apply(preferred());
+  // Until the visitor picks one with the button: the course page is dark, the
+  // rest of the website light. A picked theme applies to both.
+  apply(saved || (root.classList.contains("app") ? "dark" : "light"));
 
-  // Follows the system until the visitor picks one with the button.
-  system.addEventListener("change", () => {
-    if (!saved) apply(preferred());
+  function set(theme) {
+    try {
+      localStorage.setItem(KEY, theme);
+    } catch {
+      // not saved, still applied for this visit
+    }
+    apply(theme);
+  }
+
+  // The button is named after the theme you would switch to.
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggle = document.querySelector("[data-theme-toggle]");
+    if (!toggle) return;
+    const other = () => (root.dataset.theme === "dark" ? "light" : "dark");
+    const label = () => toggle.setAttribute("aria-label", `Switch to ${other()} theme`);
+    toggle.addEventListener("click", () => {
+      set(other());
+      label();
+    });
+    label();
   });
-
-  window.LearnTheme = {
-    current: () => root.dataset.theme,
-    set(theme) {
-      saved = theme;
-      try {
-        localStorage.setItem(KEY, theme);
-      } catch {
-        // not saved, still applied for this visit
-      }
-      apply(theme);
-    },
-  };
 })();
