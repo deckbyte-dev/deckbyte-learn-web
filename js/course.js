@@ -25,7 +25,16 @@ let request = 0; // ignore answers for a lesson the student has already left
 
 const isLocked = (lesson) => !course.has_access && !lesson.is_free_preview;
 
-function whatsappButton(extra = "") {
+// Signed out visitors are asked to sign in first: access is given by email.
+function joinButton(extra = "") {
+  if (!user) {
+    return el("a", {
+      className: `btn ${extra}`,
+      href: "/login.html",
+      textContent: "Sign in to join",
+      onclick: rememberCourse,
+    });
+  }
   return el("a", {
     className: `btn ${extra}`,
     href: whatsappLink(`Hi, I want to join: ${course.title}`),
@@ -58,8 +67,8 @@ function showLocked() {
         el("div", { className: "lock-badge", innerHTML: BIG_LOCK }),
         el("h3", {}, "Your next lesson is waiting"),
         el("p", {}, `“${lesson.title}” is part of the full course. ${count} once you join.`),
-        whatsappButton(),
-        el("small", {}, "We reply on WhatsApp. You pay by UPI."),
+        joinButton(),
+        el("small", {}, user ? "We reply on WhatsApp. You pay by UPI." : "Sign in with Google, then pay by UPI."),
       ),
     ),
   );
@@ -95,7 +104,7 @@ function paintProgress() {
 function paintComplete() {
   const lesson = lessons[current];
   const button = $("complete");
-  button.hidden = !lesson || isLocked(lesson);
+  button.hidden = !user || !lesson || isLocked(lesson);
   if (button.hidden) return;
   const done = progress.isDone(lesson.id);
   button.disabled = saving.has(lesson.id);
@@ -212,17 +221,17 @@ function renderAccess() {
     return;
   }
   const price = course.price > 0 ? rupees(course.price) : "";
-  const steps = ["Message us on WhatsApp", "Pay by UPI", "We open the course for your email"];
+  const steps = [!user && "Sign in with Google", "Message us on WhatsApp", "Pay by UPI", "We open the course for your email"].filter(Boolean);
   $("access").replaceWith(
     el(
       "div",
       { className: "buy", id: "access" },
       el("p", { className: "buy-title" }, "Full course"),
       price && el("div", { className: "buy-price" }, price),
-      whatsappButton(),
+      joinButton(),
       el("ol", { className: "buy-steps" }, ...steps.map((step) => el("li", {}, step))),
-      el("p", { className: "buy-email" }, "Signed in as ", el("strong", {}, user.email)),
-      el("a", {
+      user && el("p", { className: "buy-email" }, "Signed in as ", el("strong", {}, user.email)),
+      user && el("a", {
         className: "paid",
         href: whatsappLink(`Hi, I have paid for ${course.title}. My Google email is: ${user.email}`),
         target: "_blank",
@@ -232,7 +241,7 @@ function renderAccess() {
     ),
   );
   const bar = $("buybar");
-  bar.replaceChildren(el("span", {}, price), whatsappButton("btn-small"));
+  bar.replaceChildren(el("span", {}, price), joinButton("btn-small"));
   bar.hidden = false;
 }
 
@@ -299,12 +308,16 @@ function firstLesson() {
 }
 
 async function init() {
-  user = await requireLogin();
-  if (!user) return;
-
   const slug = courseSlug();
   if (!slug) {
     location.replace("/courses.html");
+    return;
+  }
+
+  // Signing in is optional. A signed in student adds a phone number first.
+  user = await getMe();
+  if (user && !user.phone) {
+    goToLogin();
     return;
   }
 
@@ -327,7 +340,7 @@ async function init() {
 
   const extra = CATALOG[course.slug] || {};
   lessons = [...course.lessons].sort((a, b) => a.position - b.position);
-  progress = progressStore(user.id, course.slug, lessons);
+  progress = progressStore(user?.id, course.slug, lessons);
 
   document.title = `${course.title} | Deckbyte Learn`;
   $("title").textContent = course.title;

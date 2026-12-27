@@ -297,7 +297,7 @@ def build() -> int:
           root="/", noindex=True, base_scripts=["config", "data", "api", "app"],
           scripts=["catalog", "progress", "course"])
     write("contact.html", "contact.html", load(pages / "contact.md", seo + ["label", "heading", "intro"]))
-    write("login.html", "login.html", load(pages / "login.md", ["seo_title", "heading"]),
+    write("login.html", "login.html", load(pages / "login.md", ["seo_title", "heading", "phone_heading", "phone_text"]),
           scripts=["login"], noindex=True)
     write("404.html", "404.html", load(pages / "404.md", ["seo_title", "heading"]), noindex=True)
 

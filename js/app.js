@@ -1,4 +1,4 @@
-// The top bar of the signed in pages: theme button and account menu.
+// The top bar of the course page: theme button, then sign in or the account menu.
 (function () {
   const bar = document.querySelector(".appbar");
 
@@ -35,8 +35,14 @@
   });
   account.querySelector("[data-logout]").addEventListener("click", logout);
 
+  const signin = bar.querySelector("[data-signin]");
+  signin.addEventListener("click", rememberCourse);
+
   getMe().then((user) => {
-    if (!user) return;
+    if (!user) {
+      signin.hidden = false;
+      return;
+    }
     const name = user.name || user.email;
     avatar.textContent = [...name.trim()][0]?.toUpperCase() || "?";
     account.querySelector("[data-name]").textContent = user.name || "";

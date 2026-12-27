@@ -1,12 +1,13 @@
 // Where a student is in a course. Completed lessons are saved by the API, so
 // they follow the student to any device. The lesson they were last on is only
-// remembered in this browser.
+// remembered in this browser. For a signed out visitor (no userKey) nothing is
+// read or saved.
 function progressStore(userKey, slug, lessons) {
-  const key = `learn-progress:${userKey}:${slug}`;
+  const key = userKey ? `learn-progress:${userKey}:${slug}` : null;
   const done = new Set(lessons.filter((lesson) => lesson.completed).map((lesson) => lesson.id));
   let last = null;
   try {
-    last = JSON.parse(localStorage.getItem(key))?.last ?? null;
+    if (key) last = JSON.parse(localStorage.getItem(key))?.last ?? null;
   } catch {
     // nothing saved yet, or storage is blocked
   }
@@ -18,6 +19,7 @@ function progressStore(userKey, slug, lessons) {
     countDone: (ids) => ids.filter((id) => done.has(id)).length,
     setLast(id) {
       last = id;
+      if (!key) return;
       try {
         localStorage.setItem(key, JSON.stringify({ last }));
       } catch {

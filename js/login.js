@@ -12,7 +12,10 @@ async function onCredential(response) {
       body: JSON.stringify({ id_token: response.credential }),
     });
     if (res.ok) {
-      location.href = afterLoginUrl();
+      const user = await res.json();
+      // Without a phone number: load again, signed in, to show the phone form.
+      if (user.phone) location.href = afterLoginUrl();
+      else location.reload();
       return;
     }
   } catch {
@@ -21,9 +24,52 @@ async function onCredential(response) {
   showError();
 }
 
+async function savePhone(event) {
+  event.preventDefault();
+  const button = event.target.querySelector("[type=submit]");
+  const error = document.getElementById("error");
+  error.textContent = "";
+  button.disabled = true;
+  let message = "We could not save your number. Please try again.";
+  try {
+    const res = await api("/api/auth/me", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ phone: document.getElementById("phone").value }),
+    });
+    if (res.ok) {
+      location.replace(afterLoginUrl());
+      return;
+    }
+    if (res.status === 401) {
+      location.reload(); // signed out meanwhile: show the Google button again
+      return;
+    }
+    if (res.status === 422) {
+      // the API's validator puts "Value error, " in front of its message
+      message = (await res.json()).detail[0].msg.replace(/^Value error, /, "");
+    }
+  } catch {
+    // network error, the general message is shown
+  }
+  error.textContent = message;
+  button.disabled = false;
+}
+
+function askPhone() {
+  const form = document.getElementById("phone-form");
+  document.getElementById("signin").hidden = true;
+  form.hidden = false;
+  form.addEventListener("submit", savePhone);
+  document.getElementById("phone-logout").addEventListener("click", logout);
+  document.getElementById("phone").focus();
+}
+
 async function init() {
-  if (await getMe()) {
-    location.replace(afterLoginUrl());
+  const user = await getMe();
+  if (user) {
+    if (user.phone) location.replace(afterLoginUrl());
+    else askPhone();
     return;
   }
   if (!window.google) {

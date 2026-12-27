@@ -303,6 +303,10 @@ section[id] { scroll-margin-top: 4.5rem; }
 .card { width: min(100%, 26rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.75rem, 5vw, 2.75rem); display: grid; justify-items: center; gap: 1.25rem; }
 .card h1 { font-size: 1.75rem; }
 .card > img { width: 2.5rem; }
+.card-step { display: grid; justify-items: center; gap: 1.25rem; width: 100%; }
+.field { display: grid; gap: 0.4rem; width: 100%; text-align: left; font-size: 0.85rem; color: var(--muted); }
+.field input { width: 100%; min-height: 3rem; padding: 0.6rem 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--ink); font: inherit; font-size: 1rem; }
+.card-step .btn { width: 100%; }
 .card p { color: var(--muted); font-size: 0.975rem; }
 #google-btn { min-height: 44px; max-width: 100%; }
 #google-btn iframe { max-width: none; } /* Google draws 10px of margin around the button */
@@ -384,7 +388,7 @@ html.app:not([data-theme="dark"]) .icon-sun, html.app[data-theme="dark"] .icon-m
 .player-state p { max-width: 24em; }
 @media (max-width: 65.99rem) and (orientation: portrait) {
   .player { position: sticky; top: calc(var(--bar) + env(safe-area-inset-top)); z-index: 30; margin-inline: calc(var(--pad) * -1); border-radius: 0; }
-  .player:has(.locked) { position: relative; }
+  .player:has(.locked) { position: relative; top: 0; }
 }
 @media (max-width: 34rem) { .player { aspect-ratio: auto; min-height: 56.25vw; } .player:has(.locked) { min-height: 23rem; } }
 .now { grid-area: now; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }

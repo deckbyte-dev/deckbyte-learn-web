@@ -27,9 +27,13 @@ function courseSlug() {
 
 const courseUrl = (slug) => `/course/${encodeURIComponent(slug)}`;
 
-function goToLogin() {
+function rememberCourse() {
   const slug = courseSlug();
   if (slug) sessionStorage.setItem(RETURN_KEY, slug);
+}
+
+function goToLogin() {
+  rememberCourse();
   location.replace("/login.html");
 }
 
@@ -37,15 +41,6 @@ function afterLoginUrl() {
   const slug = sessionStorage.getItem(RETURN_KEY);
   sessionStorage.removeItem(RETURN_KEY);
   return slug ? courseUrl(slug) : "/courses.html";
-}
-
-async function requireLogin() {
-  const user = await getMe();
-  if (!user) {
-    goToLogin();
-    return null;
-  }
-  return user;
 }
 
 async function logout() {

@@ -86,15 +86,20 @@ Messages shown by the scripts (locked lesson, loading errors) are still in `js/`
 | Page | Login needed |
 |---|---|
 | index, courses, about, contact, privacy, terms, 404 | No |
-| login | No, this is where you sign in |
-| course, at `/course/<slug>` | Yes, then back to the same course |
+| login | No, this is where you sign in and add a phone number |
+| course, at `/course/<slug>` | No for free preview lessons. Other lessons and saved progress need it |
 
-The course page is the signed in app: a slim top bar (back, theme, account),
+The course page is the app: a slim top bar (back, theme, sign in or account),
 no footer, the video on the left and the lessons on the right, and a dark
 theme that follows the system until the student picks one. "Mark complete" is
 saved by the API (`PUT /api/lessons/<id>/progress`, so the API's CORS settings
 must allow `PUT`). The lesson the student was last on is kept only in the
-browser (`js/progress.js`).
+browser (`js/progress.js`). Signed out visitors have no "Mark complete" and
+nothing is saved for them.
+
+A signed in user without a phone number is asked for one on the login page,
+also when they open a course (`PATCH /api/auth/me`, so CORS must allow
+`PATCH`).
 
 ## Deploy
 

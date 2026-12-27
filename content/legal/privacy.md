@@ -2,13 +2,15 @@
 title: Privacy Policy
 seo_title: "Privacy Policy | Deckbyte Learn"
 seo_description: "What Deckbyte Learn collects when you sign in and join a course, and how it is used."
-updated: 2026-12-04
+updated: 2026-12-27
 ---
 Deckbyte Learn is run by Deckbyte Technologies, Kodungallur, Kerala, India. Contact: <info@deckbyte.in>.
 
 ## What we collect
 
 When you sign in with Google we receive your name, email address and profile picture, along with an ID that Google uses for your account. We do not see your Google password.
+
+After you sign in we ask for your mobile number and save it with your account.
 
 We keep a record of the courses you have access to and a payment reference. Payments happen in your UPI app, outside this website. If you message us, we see your number and what you send.
 

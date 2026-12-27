@@ -6,9 +6,20 @@
   <div class="wrap center-in">
     <div class="card">
       <img src="static/images/brand/icon.svg" width="40" height="40" alt="">
-      <h1>{{ page.heading }}</h1>
-      {{ html|safe }}
-      <div id="google-btn"></div>
+      <div class="card-step" id="signin">
+        <h1>{{ page.heading }}</h1>
+        {{ html|safe }}
+        <div id="google-btn"></div>
+      </div>
+      <form class="card-step" id="phone-form" novalidate hidden>
+        <h1>{{ page.phone_heading }}</h1>
+        <p>{{ page.phone_text }}</p>
+        <label class="field">Mobile number
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="98765 43210" required>
+        </label>
+        <button class="btn" type="submit">Continue</button>
+        <button class="link" type="button" id="phone-logout">{{ site.logout_label }}</button>
+      </form>
       <p id="error" role="alert"></p>
       <noscript><p>Turn on JavaScript to sign in.</p></noscript>
     </div>
