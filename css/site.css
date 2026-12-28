@@ -1,5 +1,5 @@
 /* Deckbyte Learn website: every page except the course page (css/app.css).
-   White with soft colour washes; violet for actions, pink and orange accents. */
+   White with soft colour washes; the green of the logo for actions, teal, lime and amber accents. */
 @font-face {
   font-family: "Plus Jakarta Sans";
   src: url("/static/fonts/plus-jakarta-sans/latin.woff2") format("woff2");
@@ -17,27 +17,28 @@
 
 :root {
   color-scheme: light;
-  --title: #14123a;
+  --title: #0f2419;
   --surface: #ffffff;
-  --accent: #5b45f0;
-  --line-strong: #cfc9f5;
-  --footer: #14123a;
-  --ink: #1c1b3a;
-  --muted: #5d5b7e;
-  --line: #e9e7f6;
-  --soft: #f7f6fe;
+  --accent: #15803d;
+  --line-strong: #bfdccb;
+  --footer: #0f2419;
+  --ink: #16291f;
+  --muted: #506358;
+  --line: #e2eee6;
+  --soft: #f4faf6;
   --white: #ffffff;
   --bg: #ffffff;
-  --violet: #5b45f0;
-  --purple: #8b3df0;
-  --pink: #ff3d8a;
-  --orange: #ff7a59;
-  --teal: #22c7a9;
-  --button: linear-gradient(120deg, #5b45f0, #8b3df0);
-  --glow: 0 16px 30px -12px rgb(91 69 240 / 0.6);
-  --shadow: 0 18px 44px -28px rgb(59 40 170 / 0.3);
-  --deep: 0 36px 70px -36px rgb(59 40 170 / 0.38);
-  --wash: radial-gradient(34rem 28rem at 88% 8%, #ffd9e6, transparent 70%), radial-gradient(36rem 28rem at 62% 92%, #d6f7ee, transparent 70%), radial-gradient(40rem 30rem at 0% 20%, #e5e0ff, transparent 70%);
+  --green: #15803d;
+  --deep-teal: #0f766e;
+  --lime: #65a30d;
+  --amber: #f59e0b;
+  --teal: #0d9488;
+  --button: linear-gradient(120deg, #15803d, #0f766e);
+  --grad: linear-gradient(100deg, #15803d, #0d9488 55%, #65a30d);
+  --glow: 0 16px 30px -12px rgb(21 128 61 / 0.6);
+  --shadow: 0 18px 44px -28px rgb(15 80 45 / 0.3);
+  --deep: 0 36px 70px -36px rgb(15 80 45 / 0.38);
+  --wash: radial-gradient(34rem 28rem at 88% 8%, #ecfccb, transparent 70%), radial-gradient(36rem 28rem at 62% 92%, #ccfbf1, transparent 70%), radial-gradient(40rem 30rem at 0% 20%, #dcfce7, transparent 70%);
   --gutter: clamp(1.25rem, 5vw, 2rem);
   --space: clamp(4.5rem, 9vw, 7rem);
   --bar: 5.25rem;
@@ -45,19 +46,23 @@
 html[data-theme="dark"] {
   color-scheme: dark;
   --title: #ffffff;
-  --ink: #eeecff;
-  --muted: #a9a5cc;
-  --line: #2e2956;
-  --line-strong: #4b4388;
-  --bg: #0d0b1d;
-  --soft: #131027;
-  --surface: #17142e;
-  --accent: #a999ff;
-  --footer: #08071a;
+  --ink: #edefee;
+  --muted: #a4aba7;
+  --line: #2d322f;
+  --line-strong: #47504b;
+  --bg: #0f1110;
+  --soft: #141716;
+  --surface: #191c1b;
+  --accent: #4ade80;
+  --grad: linear-gradient(100deg, #4ade80, #2dd4bf 55%, #a3e635);
+  --footer: #090a0a;
   --shadow: 0 18px 44px -28px rgb(0 0 0 / 0.8);
   --deep: 0 36px 70px -36px rgb(0 0 0 / 0.9);
-  --wash: radial-gradient(34rem 28rem at 88% 8%, rgb(255 61 138 / 0.17), transparent 70%), radial-gradient(36rem 28rem at 62% 92%, rgb(34 199 169 / 0.13), transparent 70%), radial-gradient(40rem 30rem at 0% 20%, rgb(91 69 240 / 0.28), transparent 70%);
+  --wash: radial-gradient(34rem 28rem at 88% 8%, rgb(132 204 22 / 0.035), transparent 70%), radial-gradient(36rem 28rem at 62% 92%, rgb(45 212 191 / 0.035), transparent 70%), radial-gradient(40rem 30rem at 0% 20%, rgb(16 185 129 / 0.08), transparent 70%);
+  --glow: 0 0 transparent;
 }
+/* no coloured glow under buttons and boxes in the dark */
+html[data-theme="dark"] :is(.tick, .icon) { box-shadow: none !important; }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
@@ -76,10 +81,10 @@ h2 { font-size: clamp(2rem, 3.8vw, 2.75rem); font-weight: 750; }
 h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
 p { text-wrap: pretty; }
 [hidden] { display: none !important; }
-:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
 
 .wrap { width: min(100%, 75rem); margin-inline: auto; padding-inline: var(--gutter); }
-.grad { font-style: normal; background: linear-gradient(100deg, var(--violet), var(--pink) 60%, var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.04em; }
+.grad { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.04em; }
 .eyebrow { color: var(--accent); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
 .section { padding-block: var(--space); }
 .section-soft { background: var(--soft); }
@@ -92,9 +97,10 @@ section[id] { scroll-margin-top: var(--bar); }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.375rem; padding: 0.7rem 1.75rem; border: 1.5px solid transparent; border-radius: 14px; background: var(--button) border-box; color: var(--white); box-shadow: var(--glow); font-size: 0.95rem; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none; transition: translate 0.2s, box-shadow 0.2s, border-color 0.2s; }
-.btn:hover { translate: 0 -2px; box-shadow: 0 22px 34px -14px rgb(91 69 240 / 0.7); }
+.btn:hover { translate: 0 -2px; box-shadow: 0 22px 34px -14px rgb(21 128 61 / 0.7); }
+html[data-theme="dark"] .btn:hover { box-shadow: none; }
 .btn-outline { background: color-mix(in srgb, var(--surface) 70%, transparent); border-color: var(--line); color: var(--title); box-shadow: none; }
-.btn-outline:hover { border-color: var(--violet); box-shadow: none; }
+.btn-outline:hover { border-color: var(--green); box-shadow: none; }
 .btn-small { min-height: 2.625rem; padding: 0.35rem 1.25rem; border-radius: 12px; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.875rem; }
 
@@ -148,7 +154,7 @@ html:not(.js) .theme-toggle, html:not([data-theme="dark"]) .icon-sun, html[data-
 .hero-text { color: var(--muted); font-size: 1.19rem; max-width: 30em; }
 .hero-copy .actions { margin-top: 0.5rem; }
 .pill { display: inline-flex; align-items: center; gap: 0.625rem; padding: 0.45rem 1rem; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); font-size: 0.875rem; font-weight: 500; }
-.pill::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--orange); }
+.pill::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--amber); }
 .hero-team { display: flex; align-items: center; gap: 0.875rem; margin-top: 0.75rem; color: var(--muted); font-size: 0.875rem; line-height: 1.45; }
 .faces { display: flex; flex: none; }
 .faces img + img { margin-left: -1rem; }
@@ -165,10 +171,10 @@ html:not(.js) .theme-toggle, html:not([data-theme="dark"]) .icon-sun, html[data-
 .float-top { top: -1.5rem; right: -0.75rem; }
 .float-bottom { bottom: -1.875rem; left: -1.5rem; }
 .swatches { display: flex; }
-.swatches i { width: 1.5rem; height: 1.5rem; margin-left: -0.45rem; border: 2px solid var(--surface); border-radius: 50%; background: var(--orange); }
+.swatches i { width: 1.5rem; height: 1.5rem; margin-left: -0.45rem; border: 2px solid var(--surface); border-radius: 50%; background: var(--amber); }
 .swatches i:first-child { margin: 0; }
-.swatches i:nth-child(2) { background: var(--pink); }
-.swatches i:nth-child(3) { background: var(--violet); }
+.swatches i:nth-child(2) { background: var(--lime); }
+.swatches i:nth-child(3) { background: var(--green); }
 .swatches i:nth-child(4) { background: var(--teal); }
 .play { display: grid; place-items: center; width: 2.625rem; height: 2.625rem; border-radius: 50%; background: var(--button); color: var(--white); font-size: 0.8rem; }
 @media (max-width: 40rem) { .float-top { right: -0.25rem; } .float-bottom { left: -0.25rem; } }
@@ -218,8 +224,8 @@ html:not(.js) .theme-toggle, html:not([data-theme="dark"]) .icon-sun, html[data-
 .features p { color: var(--muted); font-size: 0.95rem; }
 .tick, .icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 14px; background: var(--button); box-shadow: var(--glow); }
 .tick svg, .icon svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-li:nth-child(2) > .tick, li:nth-child(2) .icon { background: linear-gradient(120deg, var(--orange), var(--pink)); box-shadow: 0 16px 30px -12px rgb(255 61 138 / 0.6); }
-li:nth-child(3) > .tick, li:nth-child(3) .icon { background: linear-gradient(120deg, #149f9a, var(--teal)); box-shadow: 0 16px 30px -12px rgb(34 199 169 / 0.7); }
+li:nth-child(2) > .tick, li:nth-child(2) .icon { background: linear-gradient(120deg, #d97706, var(--amber)); box-shadow: 0 16px 30px -12px rgb(245 158 11 / 0.6); }
+li:nth-child(3) > .tick, li:nth-child(3) .icon { background: linear-gradient(120deg, #0f766e, var(--teal)); box-shadow: 0 16px 30px -12px rgb(45 212 191 / 0.7); }
 
 /* How to join */
 .steps { display: grid; gap: 2rem 1.5rem; }
@@ -257,9 +263,9 @@ li:nth-child(3) > .tick, li:nth-child(3) .icon { background: linear-gradient(120
 .faq > div { padding: 0 1.5rem 1.35rem; color: var(--muted); }
 
 /* Call to action */
-.cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.75rem; padding: clamp(2rem, 5vw, 3.75rem); border-radius: 32px; background: radial-gradient(28rem 18rem at 100% 0%, rgb(255 122 89 / 0.75), transparent 70%), radial-gradient(30rem 20rem at 0% 100%, rgb(34 199 169 / 0.45), transparent 70%), var(--button); color: var(--white); box-shadow: var(--glow); }
+.cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.75rem; padding: clamp(2rem, 5vw, 3.75rem); border-radius: 32px; background: radial-gradient(28rem 18rem at 100% 0%, rgb(245 158 11 / 0.75), transparent 70%), radial-gradient(30rem 20rem at 0% 100%, rgb(45 212 191 / 0.45), transparent 70%), var(--button); color: var(--white); box-shadow: var(--glow); }
 .cta h2 { color: var(--white); margin-bottom: 0.5rem; }
-.cta .btn { background: var(--white); color: #14123a; box-shadow: none; }
+.cta .btn { background: var(--white); color: #0f2419; box-shadow: none; }
 
 /* Inner pages */
 .page-head { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
@@ -301,7 +307,7 @@ li:nth-child(3) > .tick, li:nth-child(3) .icon { background: linear-gradient(120
 .card-step .btn { width: 100%; }
 .field { display: grid; gap: 0.4rem; width: 100%; color: var(--muted); font-size: 0.875rem; text-align: left; }
 .field input { width: 100%; min-height: 3.25rem; padding: 0.6rem 1rem; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 1rem; }
-.field input:focus { border-color: var(--violet); }
+.field input:focus { border-color: var(--green); }
 .link { color: var(--muted); font-size: 0.925rem; text-decoration: underline; }
 #error { color: #c01d4e; }
 html[data-theme="dark"] #error { color: #ff8fb3; }
@@ -309,7 +315,7 @@ html[data-theme="dark"] #error { color: #ff8fb3; }
 #error:empty { display: none; }
 
 /* Footer */
-.footer { background: var(--footer); color: #b9b7d8; padding-block: 4.5rem 2rem; font-size: 0.95rem; }
+.footer { background: var(--footer); color: #b4cdbf; padding-block: 4.5rem 2rem; font-size: 0.95rem; }
 .footer a { text-decoration: none; }
 .footer a:hover { color: var(--white); text-decoration: underline; }
 .footer-grid { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }

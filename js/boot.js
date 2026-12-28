@@ -6,7 +6,7 @@
   root.classList.add("js");
 
   const KEY = "learn-theme";
-  const COLORS = { light: "#f8f7fe", dark: "#0d0b1d" };
+  const COLORS = { light: "#f6faf7", dark: "#0f1110" };
 
   let saved = null;
   try {
