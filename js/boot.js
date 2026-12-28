@@ -20,9 +20,8 @@
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute("content", COLORS[theme]);
   }
-  // Until the visitor picks one with the button: the course page is dark, the
-  // rest of the website light. A picked theme applies to both.
-  apply(saved || (root.classList.contains("app") ? "dark" : "light"));
+  // Every page is dark until the visitor picks light with the button.
+  apply(saved || "dark");
 
   function set(theme) {
     try {

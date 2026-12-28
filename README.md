@@ -75,8 +75,8 @@ Name the file after the course slug in the admin panel (`my-course.md`), or set
 `css/site.css` is the design of the website, `css/app.css` of the course page
 only (its own colours and dark theme). The website uses Plus Jakarta Sans
 (`static/fonts/plus-jakarta-sans/`) on both. Both
-have light and dark themes: the website starts light and the course page dark,
-and the theme picked with the button applies to both (`js/boot.js`).
+have light and dark themes: every page starts dark,
+and the theme picked with the button is remembered (`js/boot.js`).
 `js/data.js` is written by the build. So are `robots.txt`, `sitemap.xml`,
 `_redirects` (the `/course/<slug>` rewrite) and `_headers` (security headers and
 the Content Security Policy). If a new script, API host or video host is added,
