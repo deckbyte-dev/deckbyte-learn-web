@@ -1,6 +1,6 @@
 {
-  "name": "Deckbyte Learn",
-  "short_name": "Learn",
+  "name": "Deckbyte Academy",
+  "short_name": "Academy",
   "description": "Courses by Deckbyte",
   "id": "/",
   "start_url": "/courses.html",

@@ -1,7 +1,7 @@
 # Used by every page. Change contact details here only.
 url: https://learn.deckbyte.in
 api_url: https://learn-api.deckbyte.in   # same address as in js/config.js, allowed in the security headers
-name: Deckbyte Learn
+name: Deckbyte Academy
 legal_name: Deckbyte Technologies
 copyright_year: 2026
 email: info@deckbyte.in

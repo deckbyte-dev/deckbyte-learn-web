@@ -151,7 +151,7 @@ async function select(index, { reveal = false } = {}) {
   $("now-title").textContent = lesson.title;
   $("prev").disabled = index === 0;
   $("next").disabled = index === lessons.length - 1;
-  document.title = `${lesson.title} | ${course.title} | Deckbyte Learn`;
+  document.title = `${lesson.title} | ${course.title} | Deckbyte Academy`;
   paintComplete();
   $("save-error").textContent = "";
 
@@ -282,7 +282,7 @@ function renderInfo(extra, chips) {
 function showMissing(text) {
   $("checking").hidden = true;
   $("title").textContent = "Courses";
-  document.title = "Course | Deckbyte Learn";
+  document.title = "Course | Deckbyte Academy";
   $("missing-text").textContent = text;
   $("missing").hidden = false;
 }
@@ -341,7 +341,7 @@ async function init() {
   lessons = [...course.lessons].sort((a, b) => a.position - b.position);
   progress = progressStore(user?.id, course.slug, lessons);
 
-  document.title = `${course.title} | Deckbyte Learn`;
+  document.title = `${course.title} | Deckbyte Academy`;
   $("title").textContent = course.title;
 
   const free = lessons.filter((lesson) => lesson.is_free_preview).length;

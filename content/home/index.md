@@ -1,4 +1,4 @@
 ---
-seo_title: "Deckbyte Learn | Online courses from Kerala"
-seo_description: "Recorded online courses from Deckbyte. Watch the intro lesson free, then join on WhatsApp and pay by UPI."
+seo_title: "Deckbyte Academy | Online courses for real skills"
+seo_description: "Practical online courses from Deckbyte. Learn step by step from people who do the work, at your own pace."
 ---

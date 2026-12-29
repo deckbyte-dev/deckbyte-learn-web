@@ -1,10 +1,10 @@
 ---
 title: Privacy Policy
-seo_title: "Privacy Policy | Deckbyte Learn"
-seo_description: "What Deckbyte Learn collects when you sign in and join a course, and how it is used."
+seo_title: "Privacy Policy | Deckbyte Academy"
+seo_description: "What Deckbyte Academy collects when you sign in and join a course, and how it is used."
 updated: 2026-12-27
 ---
-Deckbyte Learn is run by Deckbyte Technologies, Kodungallur, Kerala, India. Contact: <info@deckbyte.in>.
+Deckbyte Academy is run by Deckbyte Technologies, Kodungallur, Kerala, India. Contact: <info@deckbyte.in>.
 
 ## What we collect
 

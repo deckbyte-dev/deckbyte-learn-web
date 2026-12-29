@@ -13,4 +13,4 @@ highlights:
   - { title: Practical work, text: Practise on real projects }
   - { title: Pay by UPI, text: Simple and direct }
 ---
-Recorded video courses taught by the people at Deckbyte. Watch the intro lesson free before you decide.
+Full online courses taught by the people at Deckbyte. Learn each step, complete the tasks and practise on real projects.

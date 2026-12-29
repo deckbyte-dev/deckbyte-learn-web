@@ -1,10 +1,10 @@
 ---
 title: Terms of Use
-seo_title: "Terms of Use | Deckbyte Learn"
-seo_description: "The terms for buying and watching courses on Deckbyte Learn."
+seo_title: "Terms of Use | Deckbyte Academy"
+seo_description: "The terms for buying and watching courses on Deckbyte Academy."
 updated: 2026-12-04
 ---
-By using Deckbyte Learn you agree to these terms.
+By using Deckbyte Academy you agree to these terms.
 
 ## Your access
 
